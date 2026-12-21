@@ -289,7 +289,7 @@ export const PAPER_B_QUESTIONS: Question[] = [
     unit: 'cm',
     answerHint: 'Enter the perimeter in cm',
     solution:
-      'Compare opposite pairs: let $P$ be the bottom-right perimeter. Combining the top-left and bottom-right perimeters uses each of the $4$ side segments (top height, bottom height, left width, right width) twice—the same segments as combining the top-right and bottom-left perimeters. Therefore $$16 + P = 20 + 24 = 44,$$ giving $$P = 44 - 16 = 28\\text{ cm}.$$',
+      'Compare opposite pairs: let $P$ be the bottom right perimeter. Combining the top left and bottom right perimeters uses each of the $4$ side segments (top height, bottom height, left width, right width) twice—the same segments as combining the top right and bottom left perimeters. Therefore $$16 + P = 20 + 24 = 44,$$ giving $$P = 44 - 16 = 28\\text{ cm}.$$',
     diagramId: 'paperB_split_rect_perim',
   },
   {
@@ -558,7 +558,7 @@ export const PAPER_B_QUESTIONS: Question[] = [
     acceptedAnswers: ['44'],
     answerHint: 'Enter a whole number',
     solution:
-      'Split into cases by the even tens digit (note $0$ cannot be the middle digit of a strictly increasing three-digit number). Tens digit $2$: hundreds $\\in \\{1\\}$ ($1$ choice) and ones $\\in \\{3,\\ 4,\\ \\dots,\\ 9\\}$ ($7$ choices), giving $1 \\times 7 = 7$. Tens digit $4$: $3 \\times 5 = 15$. Tens digit $6$: $5 \\times 3 = 15$. Tens digit $8$: $7 \\times 1 = 7$. Total: $$7 + 15 + 15 + 7 = 44.$$',
+      'Split into cases by the even tens digit (note $0$ cannot be the middle digit of a strictly increasing three digit number). Tens digit $2$: hundreds $\\in \\{1\\}$ ($1$ choice) and ones $\\in \\{3,\\ 4,\\ \\dots,\\ 9\\}$ ($7$ choices), giving $1 \\times 7 = 7$. Tens digit $4$: $3 \\times 5 = 15$. Tens digit $6$: $5 \\times 3 = 15$. Tens digit $8$: $7 \\times 1 = 7$. Total: $$7 + 15 + 15 + 7 = 44.$$',
   },
   {
     id: 'B-CO-10',

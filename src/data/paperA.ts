@@ -178,7 +178,7 @@ export const PAPER_A_QUESTIONS: Question[] = [
     acceptedAnswers: ['10'],
     answerHint: 'Enter a whole number',
     solution:
-      'Skip-count by $4$ up to $60$: there are $60 \\div 4 = 15$ multiples of $4$. A number divisible by both $4$ and $6$ must be a multiple of $12$: $12,\\ 24,\\ 36,\\ 48,\\ 60$ ($5$ numbers). Subtracting those leaves $$15 - 5 = 10.$$',
+      'Skip count by $4$ up to $60$: there are $60 \\div 4 = 15$ multiples of $4$. A number divisible by both $4$ and $6$ must be a multiple of $12$: $12,\\ 24,\\ 36,\\ 48,\\ 60$ ($5$ numbers). Subtracting those leaves $$15 - 5 = 10.$$',
   },
   {
     id: 'A-NT-4',

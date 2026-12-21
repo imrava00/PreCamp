@@ -243,7 +243,7 @@ export function QuestionDiagram({ id }: QuestionDiagramProps) {
             ? cm
           </text>
           <text x="140" y="128" textAnchor="middle" fontSize="13" fill="#0F172A" fontFamily={MATH_FONT}>
-            ? cm (whole-number sides)
+            ? cm (whole number sides)
           </text>
         </svg>
       )}

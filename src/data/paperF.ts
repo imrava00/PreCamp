@@ -54,7 +54,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     acceptedAnswers: ['4'],
     answerHint: 'Enter a number',
     solution:
-      'Notice that the map $T(x) = \\dfrac{1}{1 - x}$ forms a $3$-cycle on $2 \\mapsto -1 \\mapsto \\dfrac{1}{2} \\mapsto 2$. Evaluating the functional equation at these three inputs gives equations $(1)$, $(2)$, and $(3)$: $$f(2) + 2f(-1) = 30, \\qquad f(-1) + 2f\\!\\left(\\dfrac{1}{2}\\right) = 3, \\qquad f\\!\\left(\\dfrac{1}{2}\\right) + 2f(2) = 3.$$ Forming $(1) - 2(2) + 4(3)$ eliminates $f(-1)$ and $f\\!\\left(\\dfrac{1}{2}\\right)$: $$f(2) + 8f(2) = 30 - 6 + 12 = 36 \\implies 9f(2) = 36 \\implies f(2) = 4.$$',
+      'Notice that the map $T(x) = \\dfrac{1}{1 - x}$ forms a $3$ cycle on $2 \\mapsto -1 \\mapsto \\dfrac{1}{2} \\mapsto 2$. Evaluating the functional equation at these three inputs gives equations $(1)$, $(2)$, and $(3)$: $$f(2) + 2f(-1) = 30, \\qquad f(-1) + 2f\\!\\left(\\dfrac{1}{2}\\right) = 3, \\qquad f\\!\\left(\\dfrac{1}{2}\\right) + 2f(2) = 3.$$ Forming $(1) - 2(2) + 4(3)$ eliminates $f(-1)$ and $f\\!\\left(\\dfrac{1}{2}\\right)$: $$f(2) + 8f(2) = 30 - 6 + 12 = 36 \\implies 9f(2) = 36 \\implies f(2) = 4.$$',
   },
   {
     id: 'F-AF-5',
@@ -183,7 +183,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Number Theory',
     difficulty: 'Challenge',
     prompt:
-      'Find the exact number of trailing zeros at the end of the base-$10$ representation of the product $$1! \\cdot 2! \\cdot 3! \\cdots 50!.$$',
+      'Find the exact number of trailing zeros at the end of the base $10$ representation of the product $$1! \\cdot 2! \\cdot 3! \\cdots 50!.$$',
     answer: '$262$',
     acceptedAnswers: ['262'],
     unit: 'zeros',
@@ -210,12 +210,12 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Number Theory',
     difficulty: 'Challenge',
     prompt:
-      'How many ordered pairs of <strong>non-zero</strong> integers $(x, y)$ (positive or negative) satisfy $$\\dfrac{2}{x} + \\dfrac{3}{y} = \\dfrac{1}{6}?$$',
+      'How many ordered pairs of <strong>nonzero</strong> integers $(x, y)$ (positive or negative) satisfy $$\\dfrac{2}{x} + \\dfrac{3}{y} = \\dfrac{1}{6}?$$',
     answer: '$31$',
     acceptedAnswers: ['31'],
     answerHint: 'Enter a whole number',
     solution:
-      'Clear denominators by multiplying by $6xy$: $12y + 18x = xy \\implies (x - 12)(y - 18) = 216 = 2^3 \\cdot 3^3$. The positive integer $216$ has $\\tau(216) = (3 + 1)(3 + 1) = 16$ positive divisors, yielding $16$ positive factor pairs and $16$ negative factor pairs ($32$ integer pairs total). However, the negative pair $(-12, -18)$ produces $x = 0, y = 0$, which is excluded since $x, y \\neq 0$; every other factor pair gives non-zero $x$ and $y$. Thus there are $32 - 1 = 31$ valid pairs.',
+      'Clear denominators by multiplying by $6xy$: $12y + 18x = xy \\implies (x - 12)(y - 18) = 216 = 2^3 \\cdot 3^3$. The positive integer $216$ has $\\tau(216) = (3 + 1)(3 + 1) = 16$ positive divisors, yielding $16$ positive factor pairs and $16$ negative factor pairs ($32$ integer pairs total). However, the negative pair $(-12, -18)$ produces $x = 0, y = 0$, which is excluded since $x, y \\neq 0$; every other factor pair gives nonzero $x$ and $y$. Thus there are $32 - 1 = 31$ valid pairs.',
   },
   {
     id: 'F-NT-7',
@@ -249,12 +249,12 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Number Theory',
     difficulty: 'Challenge',
     prompt:
-      'Let $A = 333\\dots3$ ($80$ digits) and $B = 444\\dots4$ ($80$ digits). Find the sum of the base-$10$ digits of the integer $A^2 + B$.',
+      'Let $A = 333\\dots3$ ($80$ digits) and $B = 444\\dots4$ ($80$ digits). Find the sum of the base $10$ digits of the integer $A^2 + B$.',
     answer: '$320$',
     acceptedAnswers: ['320'],
     answerHint: 'Enter a whole number',
     solution:
-      'Write both repeated-digit integers using powers of $10$ with $n = 80$: $A = \\dfrac{10^n - 1}{3}$ and $B = \\dfrac{4(10^n - 1)}{9}$. Then $$A^2 + B = \\dfrac{10^{2n} - 2 \\cdot 10^n + 1}{9} + \\dfrac{4 \\cdot 10^n - 4}{9} = \\dfrac{10^{2n} + 2 \\cdot 10^n - 3}{9} = \\dfrac{10^n(10^n - 1)}{9} + \\dfrac{3(10^n - 1)}{9}.$$ In base $10$, this consists of $80$ ones followed by $80$ threes ($111\\dots1333\\dots3$), whose digit sum is $80(1) + 80(3) = 320$.',
+      'Write both repeated digit integers using powers of $10$ with $n = 80$: $A = \\dfrac{10^n - 1}{3}$ and $B = \\dfrac{4(10^n - 1)}{9}$. Then $$A^2 + B = \\dfrac{10^{2n} - 2 \\cdot 10^n + 1}{9} + \\dfrac{4 \\cdot 10^n - 4}{9} = \\dfrac{10^{2n} + 2 \\cdot 10^n - 3}{9} = \\dfrac{10^n(10^n - 1)}{9} + \\dfrac{3(10^n - 1)}{9}.$$ In base $10$, this consists of $80$ ones followed by $80$ threes ($111\\dots1333\\dots3$), whose digit sum is $80(1) + 80(3) = 320$.',
   },
   {
     id: 'F-NT-10',
@@ -262,7 +262,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Number Theory',
     difficulty: 'Challenge',
     prompt:
-      'Let $R_n = 111\\dots1$ ($n$ ones) be the $n$-digit repunit. Find the smallest positive integer $n$ such that $R_n$ is divisible by $27 \\times 7 \\times 41$.',
+      'Let $R_n = 111\\dots1$ ($n$ ones) be the $n$ digit repunit. Find the smallest positive integer $n$ such that $R_n$ is divisible by $27 \\times 7 \\times 41$.',
     answer: '$270$',
     acceptedAnswers: ['270'],
     answerHint: 'Enter a whole number',
@@ -330,7 +330,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     unit: 'cm',
     answerHint: 'Enter a whole number',
     solution:
-      'By Power of a Point (Intersecting Chords), $AP \\cdot CP = BP \\cdot DP \\implies 9 \\cdot 39 = 13 \\cdot DP \\implies DP = 27\\text{ cm}$. Drop perpendiculars from circle center $O$ to chords $AC$ (midpoint $M_1$) and $BD$ (midpoint $M_2$). Half-chord $AM_1 = \\dfrac{9 + 39}{2} = 24\\text{ cm}$, and the distance from $O$ to $AC$ equals $PM_2 = \\dfrac{27 - 13}{2} = 7\\text{ cm}$. By Pythagoras (or Archimedes’ Lemma $4R^2 = AP^2 + BP^2 + CP^2 + DP^2 = 2500$), $$R = \\sqrt{24^2 + 7^2} = 25\\text{ cm}.$$',
+      'By Power of a Point (Intersecting Chords), $AP \\cdot CP = BP \\cdot DP \\implies 9 \\cdot 39 = 13 \\cdot DP \\implies DP = 27\\text{ cm}$. Drop perpendiculars from circle center $O$ to chords $AC$ (midpoint $M_1$) and $BD$ (midpoint $M_2$). Half chord $AM_1 = \\dfrac{9 + 39}{2} = 24\\text{ cm}$, and the distance from $O$ to $AC$ equals $PM_2 = \\dfrac{27 - 13}{2} = 7\\text{ cm}$. By Pythagoras (or Archimedes’ Lemma $4R^2 = AP^2 + BP^2 + CP^2 + DP^2 = 2500$), $$R = \\sqrt{24^2 + 7^2} = 25\\text{ cm}.$$',
     diagramId: 'paperF_cyclic_perp',
   },
   {
@@ -390,7 +390,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     unit: 'cm',
     answerHint: 'Enter a whole number',
     solution:
-      'By the Angle Bisector Theorem, $\\dfrac{BD}{DC} = \\dfrac{AB}{AC} = \\dfrac{12}{15} = \\dfrac{4}{5}$. Since $BD + DC = 18\\text{ cm}$, we obtain $BD = 8\\text{ cm}$ and $DC = 10\\text{ cm}$. By the angle-bisector length formula (a consequence of Stewart’s theorem): $$AD^2 = AB \\cdot AC - BD \\cdot DC = 12 \\cdot 15 - 8 \\cdot 10 = 180 - 80 = 100 \\implies AD = 10\\text{ cm}.$$ (Alternatively, Law of Cosines gives $\\cos A = \\dfrac{1}{8} \\implies \\cos\\dfrac{A}{2} = \\dfrac{3}{4}$, and $AD = \\dfrac{2bc\\cos(A/2)}{b + c} = 10\\text{ cm}$.)',
+      'By the Angle Bisector Theorem, $\\dfrac{BD}{DC} = \\dfrac{AB}{AC} = \\dfrac{12}{15} = \\dfrac{4}{5}$. Since $BD + DC = 18\\text{ cm}$, we obtain $BD = 8\\text{ cm}$ and $DC = 10\\text{ cm}$. By the angle bisector length formula (a consequence of Stewart’s theorem): $$AD^2 = AB \\cdot AC - BD \\cdot DC = 12 \\cdot 15 - 8 \\cdot 10 = 180 - 80 = 100 \\implies AD = 10\\text{ cm}.$$ (Alternatively, Law of Cosines gives $\\cos A = \\dfrac{1}{8} \\implies \\cos\\dfrac{A}{2} = \\dfrac{3}{4}$, and $AD = \\dfrac{2bc\\cos(A/2)}{b + c} = 10\\text{ cm}$.)',
     diagramId: 'paperF_angle_bisector',
   },
   {
@@ -436,7 +436,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     acceptedAnswers: ['168'],
     answerHint: 'Enter a whole number',
     solution:
-      'First choose the $6$ endpoints on the circle in $\\binom{8}{6} = 28$ ways. Among any $6$ points around a circle, there are $5 \\cdot 3 \\cdot 1 = 15$ ways to pair them into $3$ chords: $C_3 = 5$ non-crossing matchings ($0$ intersections), $1$ mutually crossing matching ($3$ intersections), and $3$ matchings where one central chord crosses both others ($2$ intersections). That leaves $15 - 5 - 3 - 1 = 6$ matchings with exactly $1$ intersection (equivalently, pick $1$ of the $6$ cyclic adjacent pairs for the isolated chord, and connect the remaining $4$ points in their unique crossing way). Total sets $= 28 \\times 6 = 168$.',
+      'First choose the $6$ endpoints on the circle in $\\binom{8}{6} = 28$ ways. Among any $6$ points around a circle, there are $5 \\cdot 3 \\cdot 1 = 15$ ways to pair them into $3$ chords: $C_3 = 5$ noncrossing matchings ($0$ intersections), $1$ mutually crossing matching ($3$ intersections), and $3$ matchings where one central chord crosses both others ($2$ intersections). That leaves $15 - 5 - 3 - 1 = 6$ matchings with exactly $1$ intersection (equivalently, pick $1$ of the $6$ cyclic adjacent pairs for the isolated chord, and connect the remaining $4$ points in their unique crossing way). Total sets $= 28 \\times 6 = 168$.',
     diagramId: 'paperF_circle_chords',
   },
   {
@@ -450,7 +450,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     acceptedAnswers: ['75'],
     answerHint: 'Enter a whole number',
     solution:
-      'First count valid subsets that include chair $1$. The $4$ chosen chairs split the remaining $11$ unchosen chairs into $4$ ordered gaps $g_1, g_2, g_3, g_4 \\ge 2$ with $g_1 + g_2 + g_3 + g_4 = 11$. Setting $h_i = g_i - 2 \\ge 0$ gives $h_1 + h_2 + h_3 + h_4 = 3$, which has $\\binom{3 + 4 - 1}{3} = \\binom{6}{3} = 20$ solutions. By circular symmetry, each of the $15$ chairs belongs to $20$ valid $4$-subsets, and every valid $4$-subset is counted $4$ times, giving $$\\dfrac{15 \\times 20}{4} = 75.$$',
+      'First count valid subsets that include chair $1$. The $4$ chosen chairs split the remaining $11$ unchosen chairs into $4$ ordered gaps $g_1, g_2, g_3, g_4 \\ge 2$ with $g_1 + g_2 + g_3 + g_4 = 11$. Setting $h_i = g_i - 2 \\ge 0$ gives $h_1 + h_2 + h_3 + h_4 = 3$, which has $\\binom{3 + 4 - 1}{3} = \\binom{6}{3} = 20$ solutions. By circular symmetry, each of the $15$ chairs belongs to $20$ valid $4$ subsets, and every valid $4$ subset is counted $4$ times, giving $$\\dfrac{15 \\times 20}{4} = 75.$$',
   },
   {
     id: 'F-CG-3',
@@ -463,7 +463,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     acceptedAnswers: ['239'],
     answerHint: 'Enter a whole number',
     solution:
-      'Scan column by column from left to right. Each column can be empty ($E_n$ ways) or have exactly one cell shaded—either top or bottom ($S_n$ total ways, split equally). Transitioning to column $n + 1$: an empty column can follow any state, so $E_{n+1} = E_n + S_n$; a top-shaded column follows empty or bottom, and a bottom-shaded column follows empty or top, so $S_{n+1} = 2E_n + S_n$. Starting from $(E_1, S_1) = (1, 2)$, we compute: $(3, 4),\\ (7, 10),\\ (17, 24),\\ (41, 58),\\ (99, 140)$. Thus the total for $n = 6$ is $99 + 140 = 239$.',
+      'Scan column by column from left to right. Each column can be empty ($E_n$ ways) or have exactly one cell shaded—either top or bottom ($S_n$ total ways, split equally). Transitioning to column $n + 1$: an empty column can follow any state, so $E_{n+1} = E_n + S_n$; a top shaded column follows empty or bottom, and a bottom shaded column follows empty or top, so $S_{n+1} = 2E_n + S_n$. Starting from $(E_1, S_1) = (1, 2)$, we compute: $(3, 4),\\ (7, 10),\\ (17, 24),\\ (41, 58),\\ (99, 140)$. Thus the total for $n = 6$ is $99 + 140 = 239$.',
   },
   {
     id: 'F-CG-4',
@@ -471,7 +471,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Combinatorics, Graph/Path Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'How many $4$-tuples of integers $(x_1, x_2, x_3, x_4)$ satisfy $$x_1 + x_2 + x_3 + x_4 = 15$$ subject to $1 \\le x_1 \\le 5$, $1 \\le x_2 \\le 6$, $1 \\le x_3 \\le 7$, and $1 \\le x_4 \\le 8$?',
+      'How many $4$ tuples of integers $(x_1, x_2, x_3, x_4)$ satisfy $$x_1 + x_2 + x_3 + x_4 = 15$$ subject to $1 \\le x_1 \\le 5$, $1 \\le x_2 \\le 6$, $1 \\le x_3 \\le 7$, and $1 \\le x_4 \\le 8$?',
     answer: '$170$',
     acceptedAnswers: ['170'],
     answerHint: 'Enter a whole number',
@@ -484,12 +484,12 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Combinatorics, Graph/Path Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'How many $4$-tuples of <strong>positive</strong> integers $(a, b, c, d)$ satisfy $$a + b + c + d \\le 14$$ with $a \\le 5$ and $b \\le 5$?',
+      'How many $4$ tuples of <strong>positive</strong> integers $(a, b, c, d)$ satisfy $$a + b + c + d \\le 14$$ with $a \\le 5$ and $b \\le 5$?',
     answer: '$750$',
     acceptedAnswers: ['750'],
     answerHint: 'Enter a whole number',
     solution:
-      'Introduce a non-negative slack variable $s = 14 - (a + b + c + d) \\ge 0$ and shift $a\' = a - 1, b\' = b - 1, c\' = c - 1, d\' = d - 1 \\ge 0$. Then $$a\' + b\' + c\' + d\' + s = 10, \\qquad a\' \\le 4,\\ b\' \\le 4.$$ By Stars and Bars with Inclusion–Exclusion: unrestricted solutions $= \\binom{10 + 4}{4} = \\binom{14}{4} = 1001$; violations $a\' \\ge 5$ or $b\' \\ge 5$ each give $\\binom{5 + 4}{4} = \\binom{9}{4} = 126$; both violated ($a\' \\ge 5, b\' \\ge 5$) gives $\\binom{4}{4} = 1$. Thus the valid count is $1001 - 2(126) + 1 = 750$.',
+      'Introduce a nonnegative slack variable $s = 14 - (a + b + c + d) \\ge 0$ and shift $a\' = a - 1, b\' = b - 1, c\' = c - 1, d\' = d - 1 \\ge 0$. Then $$a\' + b\' + c\' + d\' + s = 10, \\qquad a\' \\le 4,\\ b\' \\le 4.$$ By Stars and Bars with Inclusion–Exclusion: unrestricted solutions $= \\binom{10 + 4}{4} = \\binom{14}{4} = 1001$; violations $a\' \\ge 5$ or $b\' \\ge 5$ each give $\\binom{5 + 4}{4} = \\binom{9}{4} = 126$; both violated ($a\' \\ge 5, b\' \\ge 5$) gives $\\binom{4}{4} = 1$. Thus the valid count is $1001 - 2(126) + 1 = 750$.',
   },
   {
     id: 'F-CG-6',
@@ -503,7 +503,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
     unit: 'trails',
     answerHint: 'Enter a whole number',
     solution:
-      'Vertices $A$ and $B$ have odd degree $3$ while $C, D, E$ have even degrees, so any Eulerian trail from $A$ ends at $B$. Notice that the roof path $C$-$E$-$D$ behaves like a second parallel edge between $C$ and $D$. Split by the first edge from $A$: (1) Starting $A \\to B$, the next step is $B \\to C$ or $B \\to D$ ($2$ symmetric cases). After $A \\to B \\to C$, the remaining edges must finish at $B$ via $D \\to B$; the $2$ parallel $CD$-edges can both be traversed before $C \\to A \\to D$ ($2$ ways), both after ($2$ ways), or split one before and one after ($2$ ways), giving $2 \\times 6 = 12$ trails. (2) Starting $A \\to C$ (symmetric to $A \\to D$): going $A \\to C \\to B$ leaves $4$ trails ($2$ choices for the rest of the base $\\times 2$ orders of the $CD$-edges), while crossing $C \\to D$ via either $CD$ or $CED$ ($2$ choices) leaves $6$ completions each, giving $4 + 12 = 16$ trails for $A \\to C$ and $16$ for $A \\to D$. Total $= 12 + 16 + 16 = 44$.',
+      'Vertices $A$ and $B$ have odd degree $3$ while $C, D, E$ have even degrees, so any Eulerian trail from $A$ ends at $B$. Notice that the roof path $C$-$E$-$D$ behaves like a second parallel edge between $C$ and $D$. Split by the first edge from $A$: (1) Starting $A \\to B$, the next step is $B \\to C$ or $B \\to D$ ($2$ symmetric cases). After $A \\to B \\to C$, the remaining edges must finish at $B$ via $D \\to B$; the $2$ parallel $CD$ edges can both be traversed before $C \\to A \\to D$ ($2$ ways), both after ($2$ ways), or split one before and one after ($2$ ways), giving $2 \\times 6 = 12$ trails. (2) Starting $A \\to C$ (symmetric to $A \\to D$): going $A \\to C \\to B$ leaves $4$ trails ($2$ choices for the rest of the base $\\times 2$ orders of the $CD$ edges), while crossing $C \\to D$ via either $CD$ or $CED$ ($2$ choices) leaves $6$ completions each, giving $4 + 12 = 16$ trails for $A \\to C$ and $16$ for $A \\to D$. Total $= 12 + 16 + 16 = 44$.',
     diagramId: 'paperF_euler_house',
   },
   {
@@ -554,11 +554,11 @@ export const PAPER_F_QUESTIONS: Question[] = [
     topic: 'Combinatorics, Graph/Path Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'A $5$-member committee votes Yes or No (no abstentions) with voting weights $6, 4, 3, 2, 1$; a proposal passes if and only if the Yes weights sum to at least $9$. A member is <strong>pivotal</strong> in a passing vote if switching only that member from Yes to No makes the proposal fail. Across all $2^5 = 32$ voting profiles, how many pairs $(P, m)$ (profile $P$, member $m$) have that member pivotal?',
+      'A $5$ member committee votes Yes or No (no abstentions) with voting weights $6, 4, 3, 2, 1$; a proposal passes if and only if the Yes weights sum to at least $9$. A member is <strong>pivotal</strong> in a passing vote if switching only that member from Yes to No makes the proposal fail. Across all $2^5 = 32$ voting profiles, how many pairs $(P, m)$ (profile $P$, member $m$) have that member pivotal?',
     answer: '$25$',
     acceptedAnswers: ['25'],
     answerHint: 'Enter a whole number',
     solution:
-      'A member of weight $w$ is pivotal whenever the remaining $4$ members’ Yes-weights sum to an integer in $[9 - w, 8]$. Count valid subsets of the other $4$ weights for each member: weight $6$ needs sum in $[3, 8]$ from $\\{4,3,2,1\\}$ ($16 - 3 - 2 = 11$ subsets); weight $4$ needs $[5, 8]$ from $\\{6,3,2,1\\}$ ($\\{6\\},\\{6,1\\},\\{6,2\\},\\{3,2\\},\\{3,2,1\\} \\to 5$); weight $3$ needs $[6, 8]$ from $\\{6,4,2,1\\}$ ($\\{6\\},\\{6,1\\},\\{6,2\\},\\{4,2\\},\\{4,2,1\\} \\to 5$); weight $2$ needs $[7, 8]$ from $\\{6,4,3,1\\}$ ($\\{6,1\\},\\{4,3\\},\\{4,3,1\\} \\to 3$); weight $1$ needs $8$ from $\\{6,4,3,2\\}$ ($\\{6,2\\} \\to 1$). Summing gives $11 + 5 + 5 + 3 + 1 = 25$.',
+      'A member of weight $w$ is pivotal whenever the remaining $4$ members’ Yes weights sum to an integer in $[9 - w, 8]$. Count valid subsets of the other $4$ weights for each member: weight $6$ needs sum in $[3, 8]$ from $\\{4,3,2,1\\}$ ($16 - 3 - 2 = 11$ subsets); weight $4$ needs $[5, 8]$ from $\\{6,3,2,1\\}$ ($\\{6\\},\\{6,1\\},\\{6,2\\},\\{3,2\\},\\{3,2,1\\} \\to 5$); weight $3$ needs $[6, 8]$ from $\\{6,4,2,1\\}$ ($\\{6\\},\\{6,1\\},\\{6,2\\},\\{4,2\\},\\{4,2,1\\} \\to 5$); weight $2$ needs $[7, 8]$ from $\\{6,4,3,1\\}$ ($\\{6,1\\},\\{4,3\\},\\{4,3,1\\} \\to 3$); weight $1$ needs $8$ from $\\{6,4,3,2\\}$ ($\\{6,2\\} \\to 1$). Summing gives $11 + 5 + 5 + 3 + 1 = 25$.',
   },
 ];

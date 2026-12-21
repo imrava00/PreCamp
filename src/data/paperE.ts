@@ -88,7 +88,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     acceptedAnswers: ['12'],
     answerHint: 'Enter a whole number',
     solution:
-      'Apply the $3$-term AM–GM inequality directly: $$\\dfrac{8x^2}{y} + \\dfrac{y^2}{x} + \\dfrac{8}{xy} \\ge 3\\sqrt[3]{\\dfrac{8x^2}{y} \\cdot \\dfrac{y^2}{x} \\cdot \\dfrac{8}{xy}} = 3\\sqrt[3]{64} = 12.$$ Equality occurs when all three terms equal $4$, achieved at $x = 1$ and $y = 2$.',
+      'Apply the $3$ term AM–GM inequality directly: $$\\dfrac{8x^2}{y} + \\dfrac{y^2}{x} + \\dfrac{8}{xy} \\ge 3\\sqrt[3]{\\dfrac{8x^2}{y} \\cdot \\dfrac{y^2}{x} \\cdot \\dfrac{8}{xy}} = 3\\sqrt[3]{64} = 12.$$ Equality occurs when all three terms equal $4$, achieved at $x = 1$ and $y = 2$.',
   },
   {
     id: 'E-AS-7',
@@ -129,7 +129,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     acceptedAnswers: ['12'],
     answerHint: 'Enter a whole number',
     solution:
-      'Set $u = \\log_a b > 0$, $v = \\log_b c > 0$, and $w = \\log_c a > 0$. By the change-of-base formula, $uvw = 1$. Applying $3$-term AM–GM gives $$2u + 4v + 8w \\ge 3\\sqrt[3]{(2u)(4v)(8w)} = 3\\sqrt[3]{64 \\cdot 1} = 12.$$ Equality is achieved when $2u = 4v = 8w = 4$, for example $(a, b, c) = (2, 4, 4)$.',
+      'Set $u = \\log_a b > 0$, $v = \\log_b c > 0$, and $w = \\log_c a > 0$. By the change of base formula, $uvw = 1$. Applying $3$ term AM–GM gives $$2u + 4v + 8w \\ge 3\\sqrt[3]{(2u)(4v)(8w)} = 3\\sqrt[3]{64 \\cdot 1} = 12.$$ Equality is achieved when $2u = 4v = 8w = 4$, for example $(a, b, c) = (2, 4, 4)$.',
   },
   {
     id: 'E-LE-2',
@@ -137,7 +137,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     topic: 'Logarithms & Exponents',
     difficulty: 'Challenge',
     prompt:
-      'Compute the exact integer value of the floor-logarithm sum $$\\sum_{k=1}^{40} \\left\\lfloor \\log_2 k \\right\\rfloor.$$',
+      'Compute the exact integer value of the floor logarithm sum $$\\sum_{k=1}^{40} \\left\\lfloor \\log_2 k \\right\\rfloor.$$',
     answer: '$143$',
     acceptedAnswers: ['143'],
     answerHint: 'Enter a whole number',
@@ -295,10 +295,10 @@ export const PAPER_E_QUESTIONS: Question[] = [
     topic: 'Number Theory & Arithmetic',
     difficulty: 'Challenge',
     prompt:
-      'Find the unique three-digit positive integer that equals $11$ times the sum of its digits.',
+      'Find the unique three digit positive integer that equals $11$ times the sum of its digits.',
     answer: '$198$',
     acceptedAnswers: ['198'],
-    answerHint: 'Enter a three-digit whole number',
+    answerHint: 'Enter a three digit whole number',
     solution:
       'Write the integer as $100a + 10b + c$ ($1 \\le a \\le 9,\\ 0 \\le b, c \\le 9$). Setting $100a + 10b + c = 11(a + b + c)$ yields $89a = b + 10c$. Since $b + 10c \\le 99$, we must have $a = 1$, forcing $10c + b = 89 \\implies c = 8,\\ b = 9$. Thus the unique integer is $198$.',
   },
@@ -504,7 +504,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     unit: 'students',
     answerHint: 'Enter a whole number',
     solution:
-      'The total number of topic-solves across all $120$ students is $98 + 95 + 92 + 87 = 372$. Let $m$ be the number of students solving at least $3$ topics. Each of those $m$ students solves at most $4$ topics, while each of the remaining $120 - m$ students solves at most $2$ topics: $$4m + 2(120 - m) \\ge 372 \\implies 2m \\ge 132 \\implies m \\ge 66.$$ Equality is achievable with $66$ students solving all $4$ topics and $54$ students solving $2$ topics each (remaining counts $32, 29, 26, 21$ all $\\le 54$ and sum to $108 = 2 \\times 54$).',
+      'The total number of topic solves across all $120$ students is $98 + 95 + 92 + 87 = 372$. Let $m$ be the number of students solving at least $3$ topics. Each of those $m$ students solves at most $4$ topics, while each of the remaining $120 - m$ students solves at most $2$ topics: $$4m + 2(120 - m) \\ge 372 \\implies 2m \\ge 132 \\implies m \\ge 66.$$ Equality is achievable with $66$ students solving all $4$ topics and $54$ students solving $2$ topics each (remaining counts $32, 29, 26, 21$ all $\\le 54$ and sum to $108 = 2 \\times 54$).',
   },
   {
     id: 'E-CL-5',
@@ -531,7 +531,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     acceptedAnswers: ['17'],
     answerHint: 'Enter a whole number',
     solution:
-      'Partition $\\{1, \\dots, 30\\}$ into $4$ arithmetic chains modulo $4$: two chains of length $8$ ($\\equiv 1, 2$) and two chains of length $7$ ($\\equiv 3, 0$). Avoiding adjacent elements in each chain allows at most $\\lceil 8/2 \\rceil = 4$ picks from each length-$8$ chain and $\\lceil 7/2 \\rceil = 4$ picks from each length-$7$ chain, totaling at most $16$ integers. By the Pigeonhole Principle, $17$ integers guarantee a pair differing by $4$.',
+      'Partition $\\{1, \\dots, 30\\}$ into $4$ arithmetic chains modulo $4$: two chains of length $8$ ($\\equiv 1, 2$) and two chains of length $7$ ($\\equiv 3, 0$). Avoiding adjacent elements in each chain allows at most $\\lceil 8/2 \\rceil = 4$ picks from each length $8$ chain and $\\lceil 7/2 \\rceil = 4$ picks from each length $7$ chain, totaling at most $16$ integers. By the Pigeonhole Principle, $17$ integers guarantee a pair differing by $4$.',
   },
   {
     id: 'E-CL-7',
@@ -539,7 +539,7 @@ export const PAPER_E_QUESTIONS: Question[] = [
     topic: 'Combinatorics & Logic',
     difficulty: 'Challenge',
     prompt:
-      'Two fair six-sided dice are rolled. What is the probability that the product of the two numbers rolled is divisible by $6$?',
+      'Two fair six sided dice are rolled. What is the probability that the product of the two numbers rolled is divisible by $6$?',
     answer: '$\\dfrac{5}{12}$',
     acceptedAnswers: ['5/12'],
     answerHint: 'Enter a simplified fraction like 5/12',
@@ -558,6 +558,6 @@ export const PAPER_E_QUESTIONS: Question[] = [
     unit: 'ways',
     answerHint: 'Enter a whole number',
     solution:
-      'Pre-assign $2$ coins per chest, leaving $x_1 + x_2 + x_3 = 9$ with $0 \\le x_i \\le 6$. Unrestricted Stars and Bars gives $\\binom{11}{2} = 55$ solutions. Subtract solutions where some $x_i \\ge 7$: choose which chest ($3$ ways) and distribute the remaining $2$ coins in $\\binom{4}{2} = 6$ ways (two chests cannot simultaneously have $x_i \\ge 7$). Thus $55 - 3(6) = 37$.',
+      'First assign $2$ coins per chest, leaving $x_1 + x_2 + x_3 = 9$ with $0 \\le x_i \\le 6$. Unrestricted Stars and Bars gives $\\binom{11}{2} = 55$ solutions. Subtract solutions where some $x_i \\ge 7$: choose which chest ($3$ ways) and distribute the remaining $2$ coins in $\\binom{4}{2} = 6$ ways (two chests cannot simultaneously have $x_i \\ge 7$). Thus $55 - 3(6) = 37$.',
   },
 ];

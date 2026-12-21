@@ -510,7 +510,7 @@ export const PAPER_D_QUESTIONS: Question[] = [
     unit: 'cycles',
     answerHint: 'Enter a whole number',
     solution:
-      'Every unordered triple of players is either a three-cycle or a transitive triple (in which one unique player defeats both of the others). Let player $i$ win $w_i$ matches; then player $i$ heads exactly $\\binom{w_i}{2}$ transitive triples, so the count $C_3$ of three-cycles is $$C_3 = \\binom{7}{3} - \\sum_{i=1}^{7} \\binom{w_i}{2} = 35 - \\sum_{i=1}^{7} \\binom{w_i}{2}.$$ Since $\\sum_{i=1}^{7} w_i = \\binom{7}{2} = 21$ and $\\binom{w}{2}$ is convex, the sum is minimized when all $w_i$ are equal: $w_i = 3$ for every $i$. This is achieved by placing the $7$ players on a circle where each defeats the next $3$ clockwise. Thus the maximum is $35 - 7\\binom{3}{2} = 35 - 21 = 14$.',
+      'Every unordered triple of players is either a three cycle or a transitive triple (in which one unique player defeats both of the others). Let player $i$ win $w_i$ matches; then player $i$ heads exactly $\\binom{w_i}{2}$ transitive triples, so the count $C_3$ of three cycles is $$C_3 = \\binom{7}{3} - \\sum_{i=1}^{7} \\binom{w_i}{2} = 35 - \\sum_{i=1}^{7} \\binom{w_i}{2}.$$ Since $\\sum_{i=1}^{7} w_i = \\binom{7}{2} = 21$ and $\\binom{w}{2}$ is convex, the sum is minimized when all $w_i$ are equal: $w_i = 3$ for every $i$. This is achieved by placing the $7$ players on a circle where each defeats the next $3$ clockwise. Thus the maximum is $35 - 7\\binom{3}{2} = 35 - 21 = 14$.',
   },
   {
     id: 'D-CO-8',
@@ -552,6 +552,6 @@ export const PAPER_D_QUESTIONS: Question[] = [
     unit: 'regions',
     answerHint: 'Enter a whole number',
     solution:
-      'Add the curves one at a time, counting how many new regions each curve creates: ($1$) Start with $1$ whole plane region. ($2$) Add the $6$ lines one by one: the $k$-th line meets the previous $(k - 1)$ lines in $(k - 1)$ distinct points, splitting into $k$ segments/rays and creating $k$ new regions. This adds $1 + 2 + 3 + 4 + 5 + 6 = 21$ regions, for a total of $22$. ($3$) Add Circle $1$: it meets all $6$ lines in $2 \\times 6 = 12$ distinct points, splitting into $12$ arcs and adding $12$ new regions (total $34$). ($4$) Add Circle $2$: it meets all $6$ lines in $12$ points plus Circle $1$ in $2$ points ($14$ points total), splitting into $14$ arcs and adding $14$ new regions. Grand total: $22 + 12 + 14 = 48$ (verified by Euler’s formula: $V = 42,\\ E = 88,\\ F = 2 - V + E = 48$).',
+      'Add the curves one at a time, counting how many new regions each curve creates: ($1$) Start with $1$ whole plane region. ($2$) Add the $6$ lines one by one: the $k$th line meets the previous $(k - 1)$ lines in $(k - 1)$ distinct points, splitting into $k$ segments/rays and creating $k$ new regions. This adds $1 + 2 + 3 + 4 + 5 + 6 = 21$ regions, for a total of $22$. ($3$) Add Circle $1$: it meets all $6$ lines in $2 \\times 6 = 12$ distinct points, splitting into $12$ arcs and adding $12$ new regions (total $34$). ($4$) Add Circle $2$: it meets all $6$ lines in $12$ points plus Circle $1$ in $2$ points ($14$ points total), splitting into $14$ arcs and adding $14$ new regions. Grand total: $22 + 12 + 14 = 48$ (verified by Euler’s formula: $V = 42,\\ E = 88,\\ F = 2 - V + E = 48$).',
   },
 ];

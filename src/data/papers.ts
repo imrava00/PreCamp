@@ -22,7 +22,7 @@ export const PAPER_LIST: PaperMeta[] = [
       {
         name: 'Geometry',
         focusAdvice:
-          'Separate area from perimeter and push recessed L-shape corners outward to find total edge length.',
+          'Separate area from perimeter and push recessed L shape corners outward to find total edge length.',
       },
       {
         name: 'Combinatorics',
@@ -72,7 +72,7 @@ export const PAPER_LIST: PaperMeta[] = [
       {
         name: 'Number Theory & Arithmetic',
         focusAdvice:
-          'Drill divisibility ($9, 11, 99$), prime divisor counts, last-two-digit cycles, and repeating decimals.',
+          'Drill divisibility ($9, 11, 99$), prime divisor counts, last two digit cycles, and repeating decimals.',
       },
       {
         name: 'Word Problems & Applied Math',
@@ -82,12 +82,12 @@ export const PAPER_LIST: PaperMeta[] = [
       {
         name: 'Patterns, Algebra & Logic',
         focusAdvice:
-          'Find repeating ones-digit periods, invert custom operations, and apply Pigeonhole logic.',
+          'Find repeating ones digit periods, invert custom operations, and apply Pigeonhole logic.',
       },
       {
         name: 'Geometry',
         focusAdvice:
-          'Chase isosceles angles, combine circle sectors with $\\pi = \\dfrac{22}{7}$, and use equal-height area ratios.',
+          'Chase isosceles angles, combine circle sectors with $\\pi = \\dfrac{22}{7}$, and use equal height area ratios.',
       },
       {
         name: 'Combinatorics',
@@ -117,7 +117,7 @@ export const PAPER_LIST: PaperMeta[] = [
       {
         name: 'Geometry & Trigonometry',
         focusAdvice:
-          'Use double-angle identities, shoelace areas, unfolded 3D nets, similarity, and the Incenter–Excenter Lemma.',
+          'Use double angle identities, shoelace areas, unfolded 3D nets, similarity, and the Incenter–Excenter Lemma.',
       },
       {
         name: 'Combinatorics & Counting',
@@ -137,17 +137,17 @@ export const PAPER_LIST: PaperMeta[] = [
       {
         name: 'Algebra, Surds & Expressions',
         focusAdvice:
-          'Practice Titu’s Lemma, AM–GM, conjugate-surd floor bounds, $n^4 + n^2 + 1$ telescoping, and cubic factorizations.',
+          'Practice Titu’s Lemma, AM–GM, conjugate surd floor bounds, $n^4 + n^2 + 1$ telescoping, and cubic factorizations.',
       },
       {
         name: 'Logarithms & Exponents',
         focusAdvice:
-          'Drill change-of-base AM–GM, floor-log sums, reciprocal log pairings, and bounds on $2^x + 2^{-x}$.',
+          'Drill change of base AM–GM, floor log sums, reciprocal log pairings, and bounds on $2^x + 2^{-x}$.',
       },
       {
         name: 'Number Theory & Arithmetic',
         focusAdvice:
-          'Focus on Sophie Germain factoring, Legendre’s formula, floor-root sums, non-monic SFFT, and CRT.',
+          'Focus on Sophie Germain factoring, Legendre’s formula, floor root sums, nonmonic SFFT, and CRT.',
       },
       {
         name: 'Geometry & Trigonometry',

@@ -1,6 +1,5 @@
 import { ArrowLeft, ArrowRight, FileCheck2, RotateCcw } from 'lucide-react';
 import { PAPER_MAP } from '../data/papers';
-import { PaperMotif } from './PaperMotif';
 import type { DiagnosticReport, SavedSession, StudentRecord } from '../types';
 import { getVariantCode } from '../utils/personalization';
 
@@ -56,7 +55,6 @@ export function BriefingView({
               {student.cohort ? ` · ${student.cohort}` : ''}
             </p>
           </div>
-          <PaperMotif paper={student.paper} className="text-gold-400" />
         </div>
 
         {/* Assignment Specifications */}

@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, AlertCircle } from 'lucide-react';
 import { PAPER_LIST } from '../data/papers';
-import { PaperMotif } from './PaperMotif';
 import { MathText } from './MathText';
 
 const HERO_IMAGE = '/assets/aistudio/image_a3bb2ed5.png';
@@ -155,16 +154,13 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 className="flex flex-col justify-between rounded-2xl border border-gold-500/20 bg-navy p-6 transition-colors duration-200 hover:border-gold-500/75 hover:bg-navy-light/90"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <h3 className="text-lg font-semibold text-pure-white">
-                        {paper.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs font-medium text-gold-400 tabular-nums">
-                        {paper.grades} · {paper.questionCount} questions · Untimed
-                      </p>
-                    </div>
-                    <PaperMotif paper={paper.code} className="text-gold-400" />
+                  <div>
+                    <h3 className="text-lg font-semibold text-pure-white">
+                      {paper.title}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-medium text-gold-400 tabular-nums">
+                      {paper.grades} · {paper.questionCount} questions · Untimed
+                    </p>
                   </div>
 
                   <p className="mt-4 text-sm leading-[1.9] text-cloud-200/95">
@@ -220,7 +216,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 03
               </p>
               <h3 className="mt-2.5 text-base font-semibold text-pure-white">
-                Coach-ready report
+                Coach ready report
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-cloud-200/85">
                 Get topic accuracy, priority weak areas, worked solutions, and a printable PDF for camp prep.

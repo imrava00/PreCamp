@@ -8,7 +8,7 @@ export const PAPER_C_QUESTIONS: Question[] = [
     topic: 'Number Theory & Arithmetic',
     difficulty: 'Challenge',
     prompt:
-      'Let $N$ be the $2026$-digit positive integer formed by repeating the block $2026$ from left to right: $$N = 20262026\\ldots 202620.$$ Find the remainder when $N$ is divided by $99$.',
+      'Let $N$ be the $2026$ digit positive integer formed by repeating the block $2026$ from left to right: $$N = 20262026\\ldots 202620.$$ Find the remainder when $N$ is divided by $99$.',
     answer: '$31$',
     acceptedAnswers: ['31'],
     answerHint: 'Enter a whole number (0–98)',
