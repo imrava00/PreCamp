@@ -128,7 +128,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
       </section>
 
       {/* Band 2: SEAMO X Camp Papers (Deep Navy & Gold Cards) */}
-      <section id="papers" className="border-t border-gold-500/20 bg-navy-deep py-16 md:py-20">
+      <section className="border-t border-gold-500/20 bg-navy-deep py-16 md:py-20">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -180,7 +180,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
       </section>
 
       {/* Band 3: Preparing for SEAMO X Camp (Brand Navy + Gold Indices) */}
-      <section id="how-it-works" className="border-t border-gold-500/20 bg-navy py-16 md:py-20">
+      <section className="border-t border-gold-500/20 bg-navy py-16 md:py-20">
         <div className="mx-auto max-w-[1200px] px-6 md:px-10">
           <p className="text-xs font-semibold tracking-wide text-gold-400">
             Pre-Camp Workflow
@@ -219,7 +219,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 Coach ready report
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-cloud-200/85">
-                Get topic accuracy, priority weak areas, worked solutions, and a printable PDF for camp prep.
+                Get topic accuracy, priority weak areas, and worked solutions for camp prep.
               </p>
             </div>
           </div>

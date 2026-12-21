@@ -7,7 +7,6 @@ import {
   Check,
   Flag,
   MinusCircle,
-  Printer,
   RotateCcw,
   XCircle,
 } from 'lucide-react';
@@ -93,7 +92,7 @@ export function ReportView({
   return (
     <div className="mx-auto max-w-[1040px] px-6 py-10 md:px-10 md:py-12">
       {/* Top Actions Bar */}
-      <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <button
           type="button"
           onClick={onSwitchStudent}
@@ -123,14 +122,6 @@ export function ReportView({
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-pure-white/25 bg-navy px-3.5 py-2 text-xs font-medium text-pure-white transition-colors hover:border-gold-400 hover:text-gold-400 whitespace-nowrap shrink-0"
-          >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            Print / PDF
-          </button>
-          <button
-            type="button"
             onClick={onRetake}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-deep transition-colors hover:bg-gold-400 whitespace-nowrap shrink-0"
           >
@@ -141,7 +132,7 @@ export function ReportView({
       </div>
 
       {/* Report Header Banner — Star Generation Navy & Gold */}
-      <section className="rounded-2xl border border-gold-500/35 bg-navy p-6 text-pure-white shadow-xl md:p-8 print-break-inside-avoid">
+      <section className="rounded-2xl border border-gold-500/35 bg-navy p-6 text-pure-white shadow-xl md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-pure-white/15 pb-6">
           <div className="flex items-start gap-3.5">
             <img
@@ -202,7 +193,7 @@ export function ReportView({
       </section>
 
       {/* Weak Area Diagnosis Spotlight */}
-      <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8 print-break-inside-avoid">
+      <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8">
         <h2 className="text-lg font-bold tracking-tight text-navy-deep">
           Priority focus areas
         </h2>
@@ -277,7 +268,7 @@ export function ReportView({
       </section>
 
       {/* Topic-by-Topic Breakdown Chart + Table */}
-      <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8 print-break-inside-avoid">
+      <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8">
         <h2 className="text-lg font-bold tracking-tight text-navy-deep">
           Topic breakdown
         </h2>
@@ -343,7 +334,7 @@ export function ReportView({
           </h2>
 
           {/* Interactive Filter Segmented Control */}
-          <div className="no-print flex flex-wrap items-center gap-1 rounded-lg bg-gold-200 p-1">
+          <div className="flex flex-wrap items-center gap-1 rounded-lg bg-gold-200 p-1">
             {(
               [
                 { id: 'all', label: `All (${report.totalQuestions})`, active: 'bg-white text-navy' },
@@ -370,7 +361,7 @@ export function ReportView({
         </div>
 
         {/* Color-Coded Answer Overview Strip: Green = Correct, Red = Wrong, Blue = Empty */}
-        <div className="no-print mt-4 border-b border-gold-500/20 pb-5">
+        <div className="mt-4 border-b border-gold-500/20 pb-5">
           <div className="mb-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-medium text-navy-dark">
             <span className="inline-flex items-center gap-1.5 text-emerald-700">
               <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" aria-hidden="true" />
@@ -431,7 +422,7 @@ export function ReportView({
                 <article
                   key={item.question.id}
                   id={`review-q-${item.number}`}
-                  className="scroll-mt-24 py-6 print-break-inside-avoid"
+                  className="scroll-mt-24 py-6"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div className="flex flex-wrap items-center gap-2 text-cloud-500">
@@ -567,6 +558,19 @@ export function ReportView({
           )}
         </div>
       </section>
+
+      <p className="mt-6 text-center text-xs text-cloud-300/80">
+        Questions are written by <span className="font-semibold text-pure-white">Imanuel Rava</span>. If you have any questions about any problem or solution, please contact{' '}
+        <a
+          href="https://wa.me/6281380925935"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-pure-white underline decoration-gold-400/70 underline-offset-2 transition-colors hover:text-gold-400"
+        >
+          Imanuel Rava
+        </a>
+        .
+      </p>
     </div>
   );
 }

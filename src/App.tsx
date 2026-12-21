@@ -29,7 +29,6 @@ export default function App() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [startedAt, setStartedAt] = useState<string>('');
   const [savedSession, setSavedSession] = useState<SavedSession | null>(null);
   const [activeReport, setActiveReport] = useState<DiagnosticReport | null>(null);
 
@@ -43,8 +42,6 @@ export default function App() {
       answers,
       flaggedIds,
       currentIndex,
-      startedAt: startedAt || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
     };
     saveSession(session);
   }, [
@@ -54,7 +51,6 @@ export default function App() {
     answers,
     flaggedIds,
     currentIndex,
-    startedAt,
   ]);
 
   const handleAccessEmail = useCallback(
@@ -99,7 +95,6 @@ export default function App() {
     setAnswers({});
     setFlaggedIds([]);
     setCurrentIndex(0);
-    setStartedAt(new Date().toISOString());
     setSavedSession(null);
     setView('worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -115,7 +110,6 @@ export default function App() {
         Math.max(0, questions.length - 1)
       )
     );
-    setStartedAt(savedSession.startedAt);
     setView('worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [activeStudent, questions.length, savedSession]);
@@ -190,7 +184,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep text-pure-white">
       {/* Exact 3-Zone Top Bar Contract — Star Generation #19253E Navy Header */}
-      <header className="no-print sticky top-0 z-40 border-b border-gold-500/20 bg-navy-deep/95 backdrop-blur-xs">
+      <header className="sticky top-0 z-40 border-b border-gold-500/20 bg-navy-deep/95 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 md:px-10">
           {/* Brand Lockup */}
           <button
@@ -273,7 +267,7 @@ export default function App() {
       </main>
 
       {/* Star Generation Signature Navy-to-Gold Footer */}
-      <footer className="no-print border-t border-gold-500/25 bg-gradient-to-b from-navy to-gold-1000 text-pure-white">
+      <footer className="border-t border-gold-500/25 bg-gradient-to-b from-navy to-gold-1000 text-pure-white">
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-5 px-6 py-7 text-xs text-gold-200 md:flex-row md:items-center md:px-10">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2.5">
@@ -309,6 +303,20 @@ export default function App() {
             >
               Instagram: <span className="font-medium text-pure-white">@stargeneration_id</span>
             </a>
+          </div>
+        </div>
+        <div className="border-t border-pure-white/10">
+          <div className="mx-auto max-w-[1200px] px-6 py-3.5 text-xs text-gold-200/90 md:px-10">
+            All diagnostic questions are written by <span className="font-semibold text-pure-white">Imanuel Rava</span>. If you have any questions, please contact{' '}
+            <a
+              href="https://wa.me/6281380925935"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-pure-white underline decoration-gold-400/70 underline-offset-2 transition-colors hover:text-gold-300"
+            >
+              Imanuel Rava
+            </a>
+            .
           </div>
         </div>
       </footer>

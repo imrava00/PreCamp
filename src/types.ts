@@ -1,6 +1,6 @@
 export type PaperCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
 
-export type DifficultyLevel = 'Foundation' | 'Intermediate' | 'Challenge';
+type DifficultyLevel = 'Foundation' | 'Intermediate' | 'Challenge';
 
 export type DiagramId =
   | 'paperA_grid_avoid'
@@ -123,8 +123,6 @@ export interface SavedSession {
   answers: Record<string, string>;
   flaggedIds: string[];
   currentIndex: number;
-  startedAt: string;
-  updatedAt: string;
 }
 
 export interface TopicDiagnostic {
@@ -137,7 +135,7 @@ export interface TopicDiagnostic {
   focusAdvice: string;
 }
 
-export interface QuestionReviewItem {
+interface QuestionReviewItem {
   number: number;
   question: Question;
   studentAnswer: string;

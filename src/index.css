@@ -11,7 +11,6 @@
   --color-navy-dark: #26334e;
   --color-navy: #2f3f5f;
   --color-navy-light: #3b4f75;
-  --color-cloud-100: #f9f9f9;
   --color-cloud-200: #f3f5f7;
   --color-cloud-300: #e0e2e7;
   --color-cloud-400: #a2a6af;
@@ -22,9 +21,6 @@
   --color-gold-400: #fde75d;
   --color-gold-500: #f5c92a;
   --color-gold-brand: #f1c019;
-  --color-gold-600: #ddb526;
-  --color-gold-700: #c4a122;
-  --color-gold-900: #937919;
   --color-gold-1000: #6e5a13;
   --color-star-red: #bf000f;
   --color-star-green: #009e47;
@@ -41,14 +37,6 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
   }
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-.text-balance {
-  text-wrap: balance;
 }
 
 .math-inline .katex {
@@ -76,18 +64,4 @@
 
 .katex-display .katex .katex-html > .base {
   padding-block: 0.3em;
-}
-
-@media print {
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-  .print-break-inside-avoid {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
 }

@@ -162,7 +162,16 @@ export function BriefingView({
       </div>
 
       <p className="mt-4 text-center text-xs text-cloud-300/75">
-        Progress saves automatically in this browser.
+        Progress saves automatically in this browser. Questions are written by Imanuel Rava; if you have any questions, please contact{' '}
+        <a
+          href="https://wa.me/6281380925935"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-pure-white underline decoration-gold-400/70 underline-offset-2 transition-colors hover:text-gold-400"
+        >
+          Imanuel Rava
+        </a>
+        .
       </p>
     </div>
   );

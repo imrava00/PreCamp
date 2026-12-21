@@ -205,20 +205,14 @@ export function stripMathFormatting(text: string): string {
 
 export function formatUnitLatex(unit: string): string {
   switch (unit) {
-    case 'cm':
-      return '$\\text{cm}$';
     case 'cm²':
       return '$\\text{cm}^2$';
-    case 'm':
-      return '$\\text{m}$';
     case 'm²':
       return '$\\text{m}^2$';
     case '°':
       return '$^\\circ$';
     case '%':
       return '$\\%$';
-    case 'L':
-      return '$\\text{L}$';
     case '$':
       return '$\\$$';
     default:
