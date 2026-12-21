@@ -47,7 +47,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
               <span className="text-gold-400">SEAMO X</span>
             </h1>
             <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-cloud-200/90">
-              Built for STAR GENERATION camp students. Sign in with your registered email to complete your assigned paper and pinpoint weak topics before camp starts.
+              Built for Star Generation SEAMO X 2027 camp students. Sign in with your registered email to complete your assigned paper and pinpoint weak topics before camp starts.
             </p>
 
             <form
@@ -94,7 +94,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
               )}
 
               <p className="mt-3.5 border-t border-pure-white/10 pt-3 text-xs text-cloud-300/80">
-                Unlocks only your assigned SEAMO X paper.
+                Unlocks only your assigned SEAMO X 2027 Pre-camp paper.
               </p>
             </form>
           </div>
@@ -201,7 +201,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 Assigned by division
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-cloud-200/85">
-                Enter your STAR GENERATION camp email to open your exact SEAMO X paper.
+                Enter your Star Generation camp email to open your exact SEAMO X 2027 Pre-camp paper.
               </p>
             </div>
             <div className="border-t border-gold-500/35 pt-5">
@@ -212,7 +212,7 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 Personal variant order
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-cloud-200/85">
-                Each student gets a unique variant code and ordered set of 40 open-ended problems.
+                Each student gets a unique variant code and ordered set of 40 open ended problems.
               </p>
             </div>
             <div className="border-t border-gold-500/35 pt-5">

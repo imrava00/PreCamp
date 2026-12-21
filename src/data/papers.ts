@@ -7,7 +7,7 @@ export const PAPER_LIST: PaperMeta[] = [
     grades: 'G.1–2',
     questionCount: 40,
     description:
-      'Integer-only arithmetic, remainder puzzles, composite shapes, and systematic counting—no algebra.',
+      'Simple arithmetic, remainder puzzles, composite shapes, and systematic counting.',
     topics: [
       {
         name: 'Arithmetic',
