@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper A (Grades 1–2) — 40 Competition-Level Open-Ended Questions (Pure Numbers, No Algebra/Variables)

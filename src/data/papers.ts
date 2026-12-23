@@ -1,4 +1,4 @@
-import type { PaperCode, PaperMeta } from '../types';
+import type { PaperCode, PaperMeta } from '../types.js';
 
 export const PAPER_LIST: PaperMeta[] = [
   {

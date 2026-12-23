@@ -2,7 +2,7 @@ import {
   ApiError,
   getPaperRankings,
   submitStudentRanking,
-} from '../server/rankingsService';
+} from '../server/rankingsService.js';
 
 interface VercelLikeRequest {
   method?: string;

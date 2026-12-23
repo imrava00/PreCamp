@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper E (Grades 9–10 / Secondary 3–4) — 40 Challenge-Level Original SEAMO Paper E Olympiad Problems

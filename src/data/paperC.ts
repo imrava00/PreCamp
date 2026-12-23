@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 export const PAPER_C_QUESTIONS: Question[] = [
   /* ===================== 1. NUMBER THEORY & ARITHMETIC (8) ===================== */

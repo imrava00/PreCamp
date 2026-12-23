@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Normalizes a student's open-ended response for fair, deterministic grading.

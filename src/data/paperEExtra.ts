@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
   // ==================== ALGEBRA, SURDS & EXPRESSIONS (8) ====================

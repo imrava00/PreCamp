@@ -1,16 +1,16 @@
-import { PAPER_A_QUESTIONS } from './paperA';
-import { PAPER_A_EXTRA_QUESTIONS } from './paperAExtra';
-import { PAPER_B_QUESTIONS } from './paperB';
-import { PAPER_B_EXTRA_QUESTIONS } from './paperBExtra';
-import { PAPER_C_QUESTIONS } from './paperC';
-import { PAPER_C_EXTRA_QUESTIONS } from './paperCExtra';
-import { PAPER_D_QUESTIONS } from './paperD';
-import { PAPER_D_EXTRA_QUESTIONS } from './paperDExtra';
-import { PAPER_E_QUESTIONS } from './paperE';
-import { PAPER_E_EXTRA_QUESTIONS } from './paperEExtra';
-import { PAPER_F_QUESTIONS } from './paperF';
-import { PAPER_F_EXTRA_QUESTIONS } from './paperFExtra';
-import type { Question } from '../types';
+import { PAPER_A_QUESTIONS } from './paperA.js';
+import { PAPER_A_EXTRA_QUESTIONS } from './paperAExtra.js';
+import { PAPER_B_QUESTIONS } from './paperB.js';
+import { PAPER_B_EXTRA_QUESTIONS } from './paperBExtra.js';
+import { PAPER_C_QUESTIONS } from './paperC.js';
+import { PAPER_C_EXTRA_QUESTIONS } from './paperCExtra.js';
+import { PAPER_D_QUESTIONS } from './paperD.js';
+import { PAPER_D_EXTRA_QUESTIONS } from './paperDExtra.js';
+import { PAPER_E_QUESTIONS } from './paperE.js';
+import { PAPER_E_EXTRA_QUESTIONS } from './paperEExtra.js';
+import { PAPER_F_QUESTIONS } from './paperF.js';
+import { PAPER_F_EXTRA_QUESTIONS } from './paperFExtra.js';
+import type { Question } from '../types.js';
 
 export const QUESTION_BANK: Question[] = [
   ...PAPER_A_QUESTIONS,

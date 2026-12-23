@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper A Expansion (Grades 1–2): 40 Additional Open-Ended Questions (A-AR-11..A-CO-20).

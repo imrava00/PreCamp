@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper C Expansion (Grades 5–6): 40 Additional Open-Ended Questions (C-NT-9..C-CO-16).

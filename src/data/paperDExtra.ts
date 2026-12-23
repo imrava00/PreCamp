@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper D Expansion (Grades 7–8): 40 Additional Open-Ended Questions (D-AI-11..D-CO-20).

@@ -5,7 +5,7 @@ import {
   ApiError,
   getPaperRankings,
   submitStudentRanking,
-} from './server/rankingsService';
+} from './server/rankingsService.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

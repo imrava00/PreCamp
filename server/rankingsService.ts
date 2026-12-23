@@ -1,18 +1,20 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { Pool } from 'pg';
-import { PAPER_MAP } from '../src/data/papers';
-import { QUESTION_BANK } from '../src/data/questions';
-import { EMBEDDED_ROSTER } from '../src/data/roster';
+import pg from 'pg';
+import { PAPER_MAP } from '../src/data/papers.js';
+import { QUESTION_BANK } from '../src/data/questions.js';
+import { EMBEDDED_ROSTER } from '../src/data/roster.js';
 import type {
   PaperCode,
   PaperRankingResponse,
   Question,
   RankingEntry,
   StudentRecord,
-} from '../src/types';
-import { isOpenEndedCorrect } from '../src/utils/answerCheck';
+} from '../src/types.js';
+import { isOpenEndedCorrect } from '../src/utils/answerCheck.js';
+
+const { Pool } = pg;
 
 interface StoredRankingRow {
   email: string;
@@ -47,7 +49,7 @@ const LOCAL_PREVIEW_STORE_PATH = path.join(
   'seamo_x_rankings_preview.json'
 );
 
-let sharedPool: Pool | null = null;
+let sharedPool: pg.Pool | null = null;
 let tableInitialized = false;
 
 function normalizeEmail(raw: string): string {
@@ -75,15 +77,17 @@ function getDatabaseUrl(): string | null {
   const raw =
     process.env.DATABASE_URL ||
     process.env.POSTGRES_URL ||
+    process.env.POSTGRES_URL_NON_POOLING ||
     process.env.POSTGRES_PRISMA_URL ||
     process.env.NEON_DATABASE_URL ||
+    process.env.SUPABASE_DB_URL ||
     process.env.STORAGE_URL ||
     '';
   const trimmed = raw.trim();
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function getPool(): Pool | null {
+function getPool(): pg.Pool | null {
   const connectionString = getDatabaseUrl();
   if (!connectionString) {
     if (process.env.VERCEL === '1') {
@@ -110,7 +114,7 @@ function getPool(): Pool | null {
   return sharedPool;
 }
 
-async function ensureTable(pool: Pool): Promise<void> {
+async function ensureTable(pool: pg.Pool): Promise<void> {
   if (tableInitialized) return;
   await pool.query(`
     CREATE TABLE IF NOT EXISTS seamo_rankings (

@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper B (Grades 3–4) — 40 AMC 8–Caliber Open-Ended Questions (Pure Numbers, No Algebra/Variables)

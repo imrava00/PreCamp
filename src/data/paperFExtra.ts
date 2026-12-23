@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   // ==================== ALGEBRA & FUNCTIONAL/PIECEWISE EQUATIONS (10) ====================

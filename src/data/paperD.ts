@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 export const PAPER_D_QUESTIONS: Question[] = [
   /* ===================== 1. ALGEBRA & INEQUALITIES (10 HOTS) ===================== */

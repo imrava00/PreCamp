@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../types.js';
 
 /**
  * Paper B Expansion (Grades 3–4): 40 Additional Open-Ended Questions (B-AR-11..B-CO-20).
