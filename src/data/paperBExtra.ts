@@ -283,6 +283,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The original perimeter is $2(18 + 12) = 60\\text{ cm}$. The inner horizontal bottom of the notch replaces the removed top segment of length $5\\text{ cm}$, while the two vertical notch sides add $2 \\times 5 = 10\\text{ cm}$, giving $60 + 10 = 70\\text{ cm}$.',
+    diagramId: 'paperB_notch_18x12',
   },
   {
     id: 'B-GE-12',
@@ -311,6 +312,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Each midpoint square has exactly half the area of the square enclosing it. Starting from $10 \\times 10 = 100\\text{ cm}^2$, the second square has area $50\\text{ cm}^2$ and the third has area $25\\text{ cm}^2$.',
+    diagramId: 'paperB_nested_squares_10',
   },
   {
     id: 'B-GE-14',
@@ -325,6 +327,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The outer perimeter consists of $2(2 + 3) = 10$ square sides, so each square has side length $50 \\div 10 = 5\\text{ cm}$. The total area is $6 \\times 5^2 = 150\\text{ cm}^2$.',
+    diagramId: 'paperB_six_squares_2x3',
   },
   {
     id: 'B-GE-15',
@@ -339,6 +342,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Angles along a straight line are supplementary, so the obtuse angle measures $180^\\circ - 52^\\circ = 128^\\circ$.',
+    diagramId: 'paperB_transversal_52',
   },
   {
     id: 'B-GE-16',
@@ -353,6 +357,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'In a $2 \\times 2$ split of a rectangle, products of diagonally opposite areas are equal: $12 \\times A = 18 \\times 20 = 360$, so $A = 360 \\div 12 = 30\\text{ cm}^2$.',
+    diagramId: 'paperB_four_rects_12_18_20',
   },
   {
     id: 'B-GE-17',
@@ -367,6 +372,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Each outer side of the large square equals the length plus the width of one rectangle: $l + w = 14\\text{ cm}$. Thus the perimeter of one rectangle is $2(l + w) = 28\\text{ cm}$.',
+    diagramId: 'paperB_pinwheel_14_4',
   },
   {
     id: 'B-GE-18',
@@ -395,6 +401,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Cubes painted on exactly $2$ faces lie along the $12$ edges excluding the corners. Each edge contributes $4 - 2 = 2$ cubes, giving $12 \\times 2 = 24$ unit cubes.',
+    diagramId: 'paperB_cube_4x4_painted',
   },
   {
     id: 'B-GE-20',
@@ -408,6 +415,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Removing a corner cube exposes $3$ inner faces of size $2 \\times 2$ that match the $3$ outer faces removed. The total surface area stays equal to the full cube: $6 \\times 4^2 = 96$.',
+    diagramId: 'paperB_cube_4x4_corner_2x2',
   },
 
   // Combinatorics (10: 1 Foundation, 2 Intermediate, 7 Challenge)
@@ -438,6 +446,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Every shortest path uses $5$ right moves and $2$ up moves ($7$ moves total). Choosing which $2$ moves are up gives $\\binom{7}{2} = \\dfrac{7 \\times 6}{2} = 21$ paths.',
+    diagramId: 'paperB_grid_5x2',
   },
   {
     id: 'B-CO-13',
@@ -466,6 +475,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Paths from $(0, 0)$ to $(2, 1)$: $\\binom{3}{1} = 3$. Paths from $(2, 1)$ to $(4, 3)$: $\\binom{4}{2} = 6$. Multiplying gives $3 \\times 6 = 18$ paths.',
+    diagramId: 'paperB_grid_4x3_pass_2_1',
   },
   {
     id: 'B-CO-15',
@@ -480,6 +490,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Total paths from $(0, 0)$ to $(4, 3)$ is $\\binom{7}{3} = 35$. Paths passing through $(2, 2)$ equal $\\binom{4}{2}\\binom{3}{1} = 6 \\times 3 = 18$. Subtracting leaves $35 - 18 = 17$ paths.',
+    diagramId: 'paperB_grid_4x3_avoid_2_2',
   },
   {
     id: 'B-CO-16',
@@ -493,6 +504,7 @@ export const PAPER_B_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'A $3 \\times 4$ grid has $4$ horizontal lines and $5$ vertical lines. Choosing $2$ horizontal lines and $2$ vertical lines forms a unique rectangle: $\\binom{4}{2} \\times \\binom{5}{2} = 6 \\times 10 = 60$.',
+    diagramId: 'paperB_grid_3x4_rects',
   },
   {
     id: 'B-CO-17',

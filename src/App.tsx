@@ -36,12 +36,29 @@ export default function App() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
+  const [questionTimes, setQuestionTimes] = useState<Record<string, number>>({});
   const [savedSession, setSavedSession] = useState<SavedSession | null>(null);
   const [activeReport, setActiveReport] = useState<DiagnosticReport | null>(null);
   const [ranking, setRanking] = useState<PaperRankingResponse | null>(null);
   const [rankingLoading, setRankingLoading] = useState(false);
   const [rankingError, setRankingError] = useState<string | null>(null);
   const rankingReqRef = useRef(0);
+  const currentQuestionId = questions[currentIndex]?.id ?? null;
+
+  // Track active study time per second (pauses automatically when tab is hidden)
+  useEffect(() => {
+    if (view !== 'worksheet' || !currentQuestionId) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      setElapsedSeconds((prev) => prev + 1);
+      setQuestionTimes((prev) => ({
+        ...prev,
+        [currentQuestionId]: (prev[currentQuestionId] ?? 0) + 1,
+      }));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [view, currentQuestionId]);
 
   const loadRankingForStudent = useCallback(async (student: StudentRecord) => {
     const reqId = ++rankingReqRef.current;
@@ -76,6 +93,8 @@ export default function App() {
       flaggedIds,
       currentIndex,
       attempt,
+      elapsedSeconds,
+      questionTimes,
     };
     saveSession(session);
   }, [
@@ -86,6 +105,8 @@ export default function App() {
     answers,
     flaggedIds,
     currentIndex,
+    elapsedSeconds,
+    questionTimes,
   ]);
 
   const handleAccessEmail = useCallback(
@@ -146,6 +167,8 @@ export default function App() {
     setAnswers({});
     setFlaggedIds([]);
     setCurrentIndex(0);
+    setElapsedSeconds(0);
+    setQuestionTimes({});
     setSavedSession(null);
     setView('worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -160,6 +183,8 @@ export default function App() {
     setAttempt(savedSession.attempt ?? attempt);
     setAnswers(savedSession.answers);
     setFlaggedIds(savedSession.flaggedIds);
+    setElapsedSeconds(savedSession.elapsedSeconds ?? 0);
+    setQuestionTimes(savedSession.questionTimes ?? {});
     setCurrentIndex(
       Math.min(
         Math.max(0, savedSession.currentIndex),
@@ -200,7 +225,9 @@ export default function App() {
       questions,
       answers,
       flaggedIds,
-      attempt
+      attempt,
+      elapsedSeconds,
+      questionTimes
     );
     saveReport(report);
     clearSession(activeStudent.email);
@@ -215,7 +242,8 @@ export default function App() {
     void submitPaperRanking(
       activeStudent.email,
       questions.map((q) => q.id),
-      answers
+      answers,
+      elapsedSeconds
     )
       .then((data) => {
         if (rankingReqRef.current === reqId) {
@@ -236,7 +264,15 @@ export default function App() {
           setRankingLoading(false);
         }
       });
-  }, [activeStudent, answers, attempt, flaggedIds, questions]);
+  }, [
+    activeStudent,
+    answers,
+    attempt,
+    elapsedSeconds,
+    flaggedIds,
+    questionTimes,
+    questions,
+  ]);
 
   const handleExitWorksheet = useCallback(() => {
     if (activeStudent) {
@@ -253,6 +289,8 @@ export default function App() {
     setQuestions([]);
     setAnswers({});
     setFlaggedIds([]);
+    setElapsedSeconds(0);
+    setQuestionTimes({});
     setSavedSession(null);
     setActiveReport(null);
     setRanking(null);
@@ -348,6 +386,7 @@ export default function App() {
             answers={answers}
             flaggedIds={flaggedIds}
             currentIndex={currentIndex}
+            elapsedSeconds={elapsedSeconds}
             onChangeAnswer={handleChangeAnswer}
             onClearAnswer={handleClearAnswer}
             onToggleFlag={handleToggleFlag}

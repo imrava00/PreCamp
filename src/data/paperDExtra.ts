@@ -281,6 +281,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a reduced fraction (e.g. 120/17)',
     solution:
       'By Pythagoras, $AC = \\sqrt{8^2 + 15^2} = 17\\text{ cm}$. Equating twice the area gives $AB \\cdot BC = AC \\cdot BD \\implies BD = \\dfrac{8 \\times 15}{17} = \\dfrac{120}{17}\\text{ cm}$.',
+    diagramId: 'paperD_right_alt_8_15',
   },
   {
     id: 'D-GT-12',
@@ -307,6 +308,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Apply the Shoelace Formula in counterclockwise order: $\\dfrac{1}{2}|(1 \\cdot 1 + 6 \\cdot 7 + 8 \\cdot 6 + 3 \\cdot 2) - (2 \\cdot 6 + 1 \\cdot 8 + 7 \\cdot 3 + 6 \\cdot 1)| = \\dfrac{1}{2}|97 - 47| = 25$.',
+    diagramId: 'paperD_coord_quad',
   },
   {
     id: 'D-GT-14',
@@ -321,6 +323,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Unfolding two adjacent faces yields three candidate squared distances: $(4 + 5)^2 + 7^2 = 130$, $(4 + 7)^2 + 5^2 = 146$, and $(5 + 7)^2 + 4^2 = 160$. The minimum is $130\\text{ cm}^2$.',
+    diagramId: 'paperD_box_ant_4_5_7',
   },
   {
     id: 'D-GT-15',
@@ -335,6 +338,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The hypotenuse is $AB = \\sqrt{7^2 + 24^2} = 25\\text{ cm}$. For a right triangle, the inradius is $r = \\dfrac{AC + BC - AB}{2} = \\dfrac{7 + 24 - 25}{2} = 3\\text{ cm}$.',
+    diagramId: 'paperD_right_incircle_7_24',
   },
   {
     id: 'D-GT-16',
@@ -363,6 +367,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Because $\\triangle ABP \\sim \\triangle CDP$ with ratio $9 : 15 = 3 : 5$, the four triangle areas are proportional to $3^2 : 3 \\cdot 5 : 3 \\cdot 5 : 5^2 = 9 : 15 : 15 : 25$. Since $9k = 27 \\implies k = 3$, total area is $(9 + 15 + 15 + 25) \\times 3 = 192\\text{ cm}^2$.',
+    diagramId: 'paperD_trap_9_15',
   },
   {
     id: 'D-GT-18',
@@ -377,6 +382,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'By Power of a Point (Intersecting Chords Theorem), $AP \\cdot PB = CP \\cdot PD \\implies 6 \\times 8 = 4 \\cdot PD \\implies PD = 12\\text{ cm}$.',
+    diagramId: 'paperD_chords_6_8_4',
   },
   {
     id: 'D-GT-19',
@@ -391,6 +397,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Since $\\triangle ADE \\sim \\triangle ABC$ with side ratio $\\dfrac{6}{6 + 4} = \\dfrac{3}{5}$, their area ratio is $\\dfrac{9}{25}$. Hence $[ABC] = 18 \\times \\dfrac{25}{9} = 50\\text{ cm}^2$, and $[DBCE] = 50 - 18 = 32\\text{ cm}^2$.',
+    diagramId: 'paperD_parallel_6_4',
   },
   {
     id: 'D-GT-20',
@@ -404,6 +411,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'A regular hexagon inscribed in a circle of radius $8\\text{ cm}$ decomposes into $6$ equilateral triangles of side $8\\text{ cm}$, giving total area $6 \\times \\dfrac{\\sqrt{3}}{4} \\cdot 8^2 = 96\\sqrt{3}\\text{ cm}^2$, so $k = 96$.',
+    diagramId: 'paperD_hex_circle_8',
   },
 
   // Combinatorics & Counting (10: 10 Challenge)
@@ -434,6 +442,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'This count is the $4$th Catalan number: $C_4 = \\dfrac{1}{4 + 1}\\binom{8}{4} = \\dfrac{70}{5} = 14$.',
+    diagramId: 'paperD_dyck_4x4',
   },
   {
     id: 'D-CO-13',
@@ -476,6 +485,7 @@ export const PAPER_D_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Split by whether $A$ and $C$ share a color: if $A = C$ ($4$ choices), $B$ and $D$ each have $3$ choices ($4 \\times 3 \\times 3 = 36$). If $A \\ne C$ ($4 \\times 3 = 12$ choices), $B$ and $D$ each have $2$ choices ($12 \\times 2 \\times 2 = 48$). Total: $36 + 48 = 84$.',
+    diagramId: 'paperD_cycle_c4',
   },
   {
     id: 'D-CO-16',

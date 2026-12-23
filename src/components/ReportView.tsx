@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle2,
+  Clock,
   Copy,
   Check,
   Flag,
@@ -14,6 +15,7 @@ import { QuestionDiagram } from './QuestionDiagram';
 import { MathText, formatUnitLatex, stripMathFormatting } from './MathText';
 import { PaperRankingCard } from './PaperRankingCard';
 import { toMathPreviewLatex } from '../utils/answerCheck';
+import { formatDuration } from '../utils/personalization';
 import type { DiagnosticReport, PaperRankingResponse } from '../types';
 
 type ReviewFilter = 'all' | 'correct' | 'wrong' | 'empty' | 'flagged';
@@ -65,6 +67,15 @@ export function ReportView({
       `Level: ${report.paperTitle} (${report.gradesBand}) · ${report.grade}`,
       `Variant: ${report.variantCode}`,
       `Score: ${report.score}/${report.totalQuestions} (${report.accuracy}%)`,
+      ...(report.durationSeconds !== undefined
+        ? [
+            `Time Taken: ${formatDuration(report.durationSeconds)}${
+              report.avgSecondsPerQuestion !== undefined
+                ? ` (avg ${formatDuration(report.avgSecondsPerQuestion)}/question)`
+                : ''
+            }`,
+          ]
+        : []),
       ...(ranking && ranking.myRank !== null
         ? [`${report.paperTitle} Rank: #${ranking.myRank} of ${ranking.totalParticipants}`]
         : []),
@@ -207,16 +218,29 @@ export function ReportView({
             </p>
           </div>
           <div>
-            <p className="text-xs text-cloud-300/80">Top focus area</p>
-            <p
-              className={`mt-1.5 text-base font-semibold leading-snug ${
-                lowestTopic ? 'text-gold-300' : 'text-emerald-300'
-              }`}
-            >
-              {lowestTopic
-                ? `${lowestTopic.topic} (${lowestTopic.accuracy}%)`
-                : 'All topics mastered'}
-            </p>
+            <p className="text-xs text-cloud-300/80">Time &amp; pace</p>
+            {report.durationSeconds !== undefined ? (
+              <>
+                <p className="mt-1 font-mono text-2xl font-semibold text-pure-white tabular-nums">
+                  {formatDuration(report.durationSeconds)}
+                </p>
+                {report.avgSecondsPerQuestion !== undefined && (
+                  <p className="mt-0.5 font-mono text-xs text-cloud-300 tabular-nums">
+                    Avg {formatDuration(report.avgSecondsPerQuestion)} / question
+                  </p>
+                )}
+              </>
+            ) : (
+              <p
+                className={`mt-1.5 text-base font-semibold leading-snug ${
+                  lowestTopic ? 'text-gold-300' : 'text-emerald-300'
+                }`}
+              >
+                {lowestTopic
+                  ? `${lowestTopic.topic} (${lowestTopic.accuracy}%)`
+                  : 'All topics mastered'}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -310,9 +334,29 @@ export function ReportView({
 
       {/* Topic-by-Topic Breakdown Chart + Table */}
       <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8">
-        <h2 className="text-lg font-bold tracking-tight text-navy-deep">
-          Topic breakdown
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-bold tracking-tight text-navy-deep">
+            Topic breakdown &amp; pacing
+          </h2>
+          {(() => {
+            const timedTopics = report.topicBreakdown.filter(
+              (t) => typeof t.avgSeconds === 'number' && t.avgSeconds > 0
+            );
+            if (timedTopics.length < 2) return null;
+            const slowest = [...timedTopics].sort(
+              (a, b) => (b.avgSeconds ?? 0) - (a.avgSeconds ?? 0)
+            )[0];
+            return (
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium text-cloud-500">
+                <Clock className="h-3.5 w-3.5 text-gold-1000" aria-hidden="true" />
+                <span>
+                  Slowest pace: <strong className="text-navy">{slowest.topic}</strong> (
+                  {formatDuration(slowest.avgSeconds ?? 0)} / Q)
+                </span>
+              </p>
+            );
+          })()}
+        </div>
 
         <div className="mt-5 space-y-5">
           {report.topicBreakdown.map((topic) => {
@@ -353,6 +397,9 @@ export function ReportView({
                   <span className="font-mono text-xs font-medium text-cloud-500 tabular-nums">
                     {topic.correct}/{topic.total} ({topic.accuracy}%)
                     {topic.unanswered > 0 ? ` · ${topic.unanswered} blank` : ''}
+                    {typeof topic.avgSeconds === 'number' && topic.avgSeconds > 0
+                      ? ` · avg ${formatDuration(topic.avgSeconds)}/Q`
+                      : ''}
                   </span>
                 </div>
                 <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-cloud-200">
@@ -474,6 +521,16 @@ export function ReportView({
                       <span>{item.question.topic}</span>
                       <span aria-hidden="true">·</span>
                       <span>{item.question.difficulty}</span>
+                      {typeof item.timeSpentSeconds === 'number' &&
+                        item.timeSpentSeconds > 0 && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                              <Clock className="h-3 w-3" aria-hidden="true" />
+                              {formatDuration(item.timeSpentSeconds)}
+                            </span>
+                          </>
+                        )}
                       {item.isFlagged && (
                         <>
                           <span aria-hidden="true">·</span>

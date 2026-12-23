@@ -333,6 +333,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Since $OA = OC$, $\\triangle OAC$ is isosceles with $\\angle OCA = \\angle CAB = 28^\\circ$, so the exterior central angle is $\\angle COB = 56^\\circ$. Because $PC$ is tangent at $C$, $\\angle OCP = 90^\\circ$. In right $\\triangle OCP$, $\\angle CPB = 90^\\circ - 56^\\circ = 34^\\circ$.',
+    diagramId: 'paperE_diam_tangent_28',
   },
   {
     id: 'E-GT-10',
@@ -347,6 +348,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'By Pitot’s theorem for a tangential quadrilateral, the sum of the two parallel bases equals the sum of the two legs, so the sum of the parallel bases is $\\dfrac{52}{2} = 26\\text{ cm}$. The height equals the diameter $2(6) = 12\\text{ cm}$, so the area is $\\dfrac{1}{2}(26)(12) = 156\\text{ cm}^2$.',
+    diagramId: 'paperE_trap_incircle_6',
   },
   {
     id: 'E-GT-11',
@@ -361,6 +363,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Let $AE = x$. By folding symmetry, $EM = AE = x$, while $EB = 16 - x$ and $BM = 8$. Applying the Pythagorean theorem to right $\\triangle EBM$ gives $(16 - x)^2 + 8^2 = x^2 \\implies 320 - 32x = 0 \\implies x = 10$. Thus $EB = 6\\text{ cm}$ and the area of $\\triangle EBM$ is $\\dfrac{1}{2}(6)(8) = 24\\text{ cm}^2$.',
+    diagramId: 'paperE_square_fold_16',
   },
   {
     id: 'E-GT-12',
@@ -388,6 +391,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'The triangle formed by $A$ and the two centers has side lengths $10, 17,$ and $21\\text{ cm}$, with semiperimeter $s = 24\\text{ cm}$. By Heron’s formula, its area is $\\sqrt{24 \\cdot 14 \\cdot 7 \\cdot 3} = 84\\text{ cm}^2$. The altitude to side $21$ is $\\dfrac{2 \\cdot 84}{21} = 8\\text{ cm}$, so $AB = 2(8) = 16\\text{ cm}$.',
+    diagramId: 'paperE_circles_10_17_21',
   },
   {
     id: 'E-GT-14',
@@ -402,6 +406,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Since $DE \\parallel BC$, $\\triangle ADE \\sim \\triangle ABC$ with similarity ratio $\\dfrac{AD}{AB} = \\dfrac{2}{5}$. Hence the area ratio is $4 : 25$, so $[DBCE] : [\\triangle ADE] = (25 - 4) : 4 = 21 : 4$. Since $[DBCE] = 63\\text{ cm}^2$, $[\\triangle ADE] = \\dfrac{4}{21} \\cdot 63 = 12\\text{ cm}^2$.',
+    diagramId: 'paperE_tri_de_2_3',
   },
   {
     id: 'E-GT-15',
@@ -416,6 +421,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Let $PA = x$, so $PB = x + 10$. By the Tangent Secant Theorem (Power of a Point), $PA \\cdot PB = PT^2$, so $x(x + 10) = 144 \\implies x^2 + 10x - 144 = 0 \\implies (x + 18)(x - 8) = 0$. Since $x > 0$, $x = 8$ and $PB = 8 + 10 = 18\\text{ cm}$.',
+    diagramId: 'paperE_tangent_secant_12_10',
   },
   {
     id: 'E-GT-16',
@@ -430,6 +436,7 @@ export const PAPER_E_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'By the Law of Cosines in $\\triangle ABC$, $AC^2 = 3^2 + 5^2 - 2(3)(5)\\cos 120^\\circ = 9 + 25 + 15 = 49$, so $AC = 7\\text{ cm}$. In right $\\triangle ACD$, $AD = \\sqrt{AC^2 + CD^2} = \\sqrt{7^2 + 24^2} = 25\\text{ cm}$.',
+    diagramId: 'paperE_quad_120_90',
   },
 
   // ==================== COMBINATORICS & LOGIC (8) ====================

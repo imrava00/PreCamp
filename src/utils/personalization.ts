@@ -138,23 +138,44 @@ export function getQuestionsByIds(ids: string[]): Question[] | null {
   return resolved;
 }
 
+export function formatClock(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+}
+
+export function formatDuration(totalSeconds: number): string {
+  const safe = Math.max(0, Math.round(totalSeconds));
+  const hrs = Math.floor(safe / 3600);
+  const mins = Math.floor((safe % 3600) / 60);
+  const secs = safe % 60;
+  if (hrs > 0) return `${hrs}h ${mins}m`;
+  if (mins > 0) return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+  return `${secs}s`;
+}
+
 export function evaluateWorksheet(
   student: StudentRecord,
   questions: Question[],
   answers: Record<string, string>,
   flaggedIds: string[],
-  attempt = 0
+  attempt = 0,
+  durationSeconds?: number,
+  questionTimes?: Record<string, number>
 ): DiagnosticReport {
   const paperMeta = PAPER_MAP[student.paper];
   const flaggedSet = new Set(flaggedIds);
 
   const topicStats = new Map<
     string,
-    { correct: number; total: number; unanswered: number }
+    { correct: number; total: number; unanswered: number; totalSeconds: number }
   >();
 
   for (const t of paperMeta.topics) {
-    topicStats.set(t.name, { correct: 0, total: 0, unanswered: 0 });
+    topicStats.set(t.name, { correct: 0, total: 0, unanswered: 0, totalSeconds: 0 });
   }
 
   let score = 0;
@@ -163,6 +184,7 @@ export function evaluateWorksheet(
     const studentAnswer = (answers[question.id] ?? '').trim();
     const isBlank = studentAnswer.length === 0;
     const isCorrect = !isBlank && isOpenEndedCorrect(studentAnswer, question);
+    const timeSpent = questionTimes?.[question.id];
 
     if (isCorrect) score += 1;
 
@@ -170,10 +192,14 @@ export function evaluateWorksheet(
       correct: 0,
       total: 0,
       unanswered: 0,
+      totalSeconds: 0,
     };
     existing.total += 1;
     if (isCorrect) existing.correct += 1;
     if (isBlank) existing.unanswered += 1;
+    if (typeof timeSpent === 'number' && timeSpent > 0) {
+      existing.totalSeconds += timeSpent;
+    }
     topicStats.set(question.topic, existing);
 
     return {
@@ -182,6 +208,9 @@ export function evaluateWorksheet(
       studentAnswer,
       isCorrect,
       isFlagged: flaggedSet.has(question.id),
+      ...(typeof timeSpent === 'number' && timeSpent > 0
+        ? { timeSpentSeconds: Math.round(timeSpent) }
+        : {}),
     };
   });
 
@@ -203,6 +232,9 @@ export function evaluateWorksheet(
         accuracy,
         status,
         focusAdvice: getTopicAdvice(student.paper, topic),
+        ...(stats.totalSeconds > 0
+          ? { avgSeconds: Math.round(stats.totalSeconds / stats.total) }
+          : {}),
       };
     });
 
@@ -213,6 +245,14 @@ export function evaluateWorksheet(
   const totalQuestions = questions.length;
   const accuracy =
     totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+  const cleanDuration =
+    typeof durationSeconds === 'number' && durationSeconds > 0
+      ? Math.round(durationSeconds)
+      : undefined;
+  const avgSecondsPerQuestion =
+    cleanDuration !== undefined && totalQuestions > 0
+      ? Math.round(cleanDuration / totalQuestions)
+      : undefined;
 
   return {
     email: normalizeEmail(student.email),
@@ -229,6 +269,8 @@ export function evaluateWorksheet(
     topicBreakdown,
     reviewItems,
     variantCode: getVariantCode(student, attempt),
+    ...(cleanDuration !== undefined ? { durationSeconds: cleanDuration } : {}),
+    ...(avgSecondsPerQuestion !== undefined ? { avgSecondsPerQuestion } : {}),
   };
 }
 

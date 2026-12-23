@@ -298,6 +298,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The outer perimeter consists of $4 + 4 + 1 + 1 = 10$ square edges, so each square has side length $40 \\div 10 = 4\\text{ cm}$. Each square has area $4 \\times 4 = 16\\text{ cm}^2$, so all $4$ squares have total area $4 \\times 16 = 64\\text{ cm}^2$.',
+    diagramId: 'paperA_four_squares_row',
   },
   {
     id: 'A-GE-13',
@@ -326,6 +327,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The perimeter equals $3 + 1 + 3 + 1 = 8$ widths, so the width is $48 \\div 8 = 6\\text{ cm}$ and the length is $3 \\times 6 = 18\\text{ cm}$. The area is $18 \\times 6 = 108\\text{ cm}^2$.',
+    diagramId: 'paperA_rect_3to1',
   },
   {
     id: 'A-GE-15',
@@ -354,6 +356,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The square has side length $48 \\div 4 = 12\\text{ cm}$. Cutting it into $4$ equal strips creates rectangles of dimensions $12\\text{ cm} \\times 3\\text{ cm}$, each with perimeter $2 \\times (12 + 3) = 30\\text{ cm}$.',
+    diagramId: 'paperA_square_4strips',
   },
   {
     id: 'A-GE-17',
@@ -368,6 +371,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Each square has area $9 \\times 9 = 81\\text{ cm}^2$, and the overlap has area $3 \\times 3 = 9\\text{ cm}^2$. Subtracting the double counted overlap gives $81 + 81 - 9 = 153\\text{ cm}^2$.',
+    diagramId: 'paperA_overlap_9x9',
   },
   {
     id: 'A-GE-18',
@@ -382,6 +386,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Push the two inner cut edges outward to the missing corner: the perimeter equals the full outer rectangle perimeter, $2 \\times (10 + 8) = 36\\text{ cm}$.',
+    diagramId: 'paperA_l_cutout_10x8',
   },
   {
     id: 'A-GE-19',
@@ -396,6 +401,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Only the unit cubes sitting at the corners of the $3 \\times 3 \\times 3$ cube have $3$ faces exposed on the outside. A cube has $8$ corners, so there are $8$ such unit cubes.',
+    diagramId: 'paperA_cube_3x3_painted',
   },
   {
     id: 'A-GE-20',
@@ -410,6 +416,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The solid starts with $3 \\times 3 \\times 3 = 27$ unit cubes. Removing the $4$ top corners leaves $27 - 4 = 23$ unit cubes.',
+    diagramId: 'paperA_cube_3x3_4corners',
   },
 
   // Combinatorics (10: 1 Foundation, 4 Intermediate, 5 Challenge)
@@ -467,6 +474,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Build the count step by step: $1$ step ($1$ way), $2$ steps ($2$ ways), $3$ steps ($1 + 2 = 3$), $4$ steps ($2 + 3 = 5$), $5$ steps ($3 + 5 = 8$), and $6$ steps ($5 + 8 = 13$ ways).',
+    diagramId: 'paperA_frog_stairs_6',
   },
   {
     id: 'A-CO-15',
@@ -534,6 +542,7 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Count by size: $3 \\times 3 = 9$ squares of size $1 \\times 1$, $2 \\times 2 = 4$ squares of size $2 \\times 2$, and $1$ square of size $3 \\times 3$. Total: $9 + 4 + 1 = 14$ squares.',
+    diagramId: 'paperA_grid_3x3_squares',
   },
   {
     id: 'A-CO-20',
@@ -548,5 +557,6 @@ export const PAPER_A_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'From $(0, 0)$ to $(2, 1)$ requires $2$ right moves and $1$ up move, which can be ordered in $3$ ways ($RRU, RUR, URR$). From $(2, 1)$ to $(3, 3)$ requires $1$ right move and $2$ up moves, also $3$ ways. Multiplying gives $3 \\times 3 = 9$ paths.',
+    diagramId: 'paperA_grid_3x3_pass_2_1',
   },
 ];

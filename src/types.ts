@@ -76,7 +76,67 @@ export type DiagramId =
   | 'paperF_trig_tri'
   | 'paperF_circle_chords'
   | 'paperF_euler_house'
-  | 'paperF_cube_paths';
+  | 'paperF_cube_paths'
+  | 'paperA_four_squares_row'
+  | 'paperA_rect_3to1'
+  | 'paperA_square_4strips'
+  | 'paperA_overlap_9x9'
+  | 'paperA_l_cutout_10x8'
+  | 'paperA_cube_3x3_painted'
+  | 'paperA_cube_3x3_4corners'
+  | 'paperA_frog_stairs_6'
+  | 'paperA_grid_3x3_squares'
+  | 'paperA_grid_3x3_pass_2_1'
+  | 'paperB_notch_18x12'
+  | 'paperB_nested_squares_10'
+  | 'paperB_six_squares_2x3'
+  | 'paperB_transversal_52'
+  | 'paperB_four_rects_12_18_20'
+  | 'paperB_pinwheel_14_4'
+  | 'paperB_cube_4x4_painted'
+  | 'paperB_cube_4x4_corner_2x2'
+  | 'paperB_grid_5x2'
+  | 'paperB_grid_4x3_pass_2_1'
+  | 'paperB_grid_4x3_avoid_2_2'
+  | 'paperB_grid_3x4_rects'
+  | 'paperC_square_mid_abm'
+  | 'paperC_semicircle_14'
+  | 'paperC_annulus_14_7'
+  | 'paperC_iso_ade_40'
+  | 'paperC_four_quarters_28'
+  | 'paperC_inscribed_square_10'
+  | 'paperC_quad_diag_15_25_40'
+  | 'paperC_tri_ratio_2_3_mid'
+  | 'paperC_parallel_5_6_pts'
+  | 'paperD_right_alt_8_15'
+  | 'paperD_coord_quad'
+  | 'paperD_box_ant_4_5_7'
+  | 'paperD_right_incircle_7_24'
+  | 'paperD_trap_9_15'
+  | 'paperD_chords_6_8_4'
+  | 'paperD_parallel_6_4'
+  | 'paperD_hex_circle_8'
+  | 'paperD_dyck_4x4'
+  | 'paperD_cycle_c4'
+  | 'paperE_diam_tangent_28'
+  | 'paperE_trap_incircle_6'
+  | 'paperE_square_fold_16'
+  | 'paperE_circles_10_17_21'
+  | 'paperE_tri_de_2_3'
+  | 'paperE_tangent_secant_12_10'
+  | 'paperE_quad_120_90'
+  | 'paperF_rect_pyramid_12_16_26'
+  | 'paperF_tri_pyramid_13_14_15'
+  | 'paperF_cyclic_65'
+  | 'paperF_perp_chords_9_39_13'
+  | 'paperF_three_tangent_circles'
+  | 'paperF_bisector_14_21_25'
+  | 'paperF_orthocenter_13_24'
+  | 'paperF_mass_points_90'
+  | 'paperF_iso_oi_40_48'
+  | 'paperF_k24_graph'
+  | 'paperF_octahedron_paths'
+  | 'paperF_tetrahedron_walk';
 
 export interface Question {
   id: string;
@@ -124,6 +184,8 @@ export interface SavedSession {
   flaggedIds: string[];
   currentIndex: number;
   attempt?: number;
+  elapsedSeconds?: number;
+  questionTimes?: Record<string, number>;
 }
 
 export interface TopicDiagnostic {
@@ -134,6 +196,7 @@ export interface TopicDiagnostic {
   accuracy: number;
   status: 'Mastered' | 'Developing' | 'Needs Focus';
   focusAdvice: string;
+  avgSeconds?: number;
 }
 
 interface QuestionReviewItem {
@@ -142,6 +205,7 @@ interface QuestionReviewItem {
   studentAnswer: string;
   isCorrect: boolean;
   isFlagged: boolean;
+  timeSpentSeconds?: number;
 }
 
 export interface DiagnosticReport {
@@ -159,6 +223,8 @@ export interface DiagnosticReport {
   topicBreakdown: TopicDiagnostic[];
   reviewItems: QuestionReviewItem[];
   variantCode: string;
+  durationSeconds?: number;
+  avgSecondsPerQuestion?: number;
 }
 
 export interface RankingEntry {

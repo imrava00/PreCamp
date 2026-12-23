@@ -279,6 +279,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'The base diagonal is $AC = \\sqrt{12^2 + 16^2} = 20\\text{ cm}$, so the distance from the base center $O$ to each base vertex is $OA = 10\\text{ cm}$. In right $\\triangle VOA$, the height is $VO = \\sqrt{VA^2 - OA^2} = \\sqrt{26^2 - 10^2} = 24\\text{ cm}$.',
+    diagramId: 'paperF_rect_pyramid_12_16_26',
   },
   {
     id: 'F-GT-12',
@@ -293,6 +294,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Because $VA = VB = VC$, the foot $O$ of the altitude from $V$ to plane $ABC$ is the circumcenter of $\\triangle ABC$. By Heron’s formula, $[\\triangle ABC] = 84\\text{ cm}^2$, so the circumradius is $R = \\dfrac{13 \\cdot 14 \\cdot 15}{4 \\cdot 84} = \\dfrac{65}{8}\\text{ cm}$. Thus the height is $VO = \\sqrt{\\left(\\dfrac{97}{8}\\right)^2 - \\left(\\dfrac{65}{8}\\right)^2} = \\dfrac{72}{8} = 9\\text{ cm}$.',
+    diagramId: 'paperF_tri_pyramid_13_14_15',
   },
   {
     id: 'F-GT-13',
@@ -307,6 +309,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Since $AC$ is a diameter, $\\angle ABC = \\angle ADC = 90^\\circ$. By Pythagoras, $BC = \\sqrt{65^2 - 16^2} = 63\\text{ cm}$ and $CD = \\sqrt{65^2 - 25^2} = 60\\text{ cm}$. By Ptolemy’s theorem, $65 \\cdot BD = AB \\cdot CD + BC \\cdot AD = 16(60) + 63(25) = 960 + 1575 = 2535$, so $BD = 39\\text{ cm}$.',
+    diagramId: 'paperF_cyclic_65',
   },
   {
     id: 'F-GT-14',
@@ -321,6 +324,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'By Power of a Point, $PD = \\dfrac{PA \\cdot PB}{PC} = \\dfrac{9 \\cdot 39}{13} = 27\\text{ cm}$. For perpendicular chords in a circle of radius $R$, $4R^2 = PA^2 + PB^2 + PC^2 + PD^2 = 81 + 1521 + 169 + 729 = 2500$. Hence $2R = 50\\text{ cm}$ and $R = 25\\text{ cm}$.',
+    diagramId: 'paperF_perp_chords_9_39_13',
   },
   {
     id: 'F-GT-15',
@@ -335,6 +339,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Using the horizontal tangent distance identity $2\\sqrt{R r} = 2\\sqrt{R x} + 2\\sqrt{r x}$, divide by $2\\sqrt{R r x}$ to get $\\dfrac{1}{\\sqrt{x}} = \\dfrac{1}{\\sqrt{144}} + \\dfrac{1}{\\sqrt{36}} = \\dfrac{1}{12} + \\dfrac{1}{6} = \\dfrac{1}{4}$. Therefore $\\sqrt{x} = 4$ and $x = 16\\text{ cm}$.',
+    diagramId: 'paperF_three_tangent_circles',
   },
   {
     id: 'F-GT-16',
@@ -349,6 +354,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'By the Angle Bisector Theorem, $BD : DC = 14 : 21 = 2 : 3$, so $BD = 10\\text{ cm}$ and $DC = 15\\text{ cm}$. Using the angle bisector length formula (from Stewart’s theorem), $AD^2 = AB \\cdot AC - BD \\cdot DC = 14(21) - 10(15) = 294 - 150 = 144$, so $AD = 12\\text{ cm}$.',
+    diagramId: 'paperF_bisector_14_21_25',
   },
   {
     id: 'F-GT-17',
@@ -376,6 +382,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Let $M$ be the midpoint of $BC$. Since $OB = 13\\text{ cm}$ and $BM = 12\\text{ cm}$, $OM = \\sqrt{13^2 - 12^2} = 5\\text{ cm}$. By the Euler line / orthocenter distance theorem for an acute triangle, $AH = 2OM = 2(5) = 10\\text{ cm}$.',
+    diagramId: 'paperF_orthocenter_13_24',
   },
   {
     id: 'F-GT-19',
@@ -390,6 +397,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'Assign masses $m_C = 2$, $m_B = 3$ (balancing $D$ with $BD : DC = 2 : 3$), and $m_A = 4$ (balancing $E$ with $AE : EC = 1 : 2$). Then $m_E = 6$, so $BP : PE = m_E : m_B = 2 : 1$. We have $[\\triangle ACD] = \\dfrac{3}{5}(90) = 54\\text{ cm}^2$ and $[\\triangle ABE] = \\dfrac{1}{3}(90) = 30\\text{ cm}^2$, giving $[\\triangle APE] = \\dfrac{1}{3}(30) = 10\\text{ cm}^2$. Thus $[CDPE] = 54 - 10 = 44\\text{ cm}^2$.',
+    diagramId: 'paperF_mass_points_90',
   },
   {
     id: 'F-GT-20',
@@ -404,6 +412,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'The altitude to $BC$ is $\\sqrt{40^2 - 24^2} = 32\\text{ cm}$, so the area is $\\dfrac{1}{2}(48)(32) = 768\\text{ cm}^2$ and semiperimeter is $s = 64\\text{ cm}$. Thus $r = \\dfrac{768}{64} = 12\\text{ cm}$ and $R = \\dfrac{40 \\cdot 40 \\cdot 48}{4 \\cdot 768} = 25\\text{ cm}$. By Euler’s formula, $OI = \\sqrt{R(R - 2r)} = \\sqrt{25(25 - 24)} = 5\\text{ cm}$.',
+    diagramId: 'paperF_iso_oi_40_48',
   },
 
   // ==================== COMBINATORICS, GRAPH/PATH COUNTING & GAME LOGIC (10) ====================
@@ -484,6 +493,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'A spanning tree of $K_{2, 4}$ has $6 - 1 = 5$ edges and connects all $6$ vertices without cycles. Each of the $4$ right vertices must connect to at least one left vertex, so exactly one right vertex connects to both left vertices ($4$ choices) and each of the other $3$ right vertices connects to one of the $2$ left vertices ($2^3 = 8$ choices). Total $= 4 \\times 8 = 32$.',
+    diagramId: 'paperF_k24_graph',
   },
   {
     id: 'F-CG-17',
@@ -497,6 +507,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Whole number',
     solution:
       'From $N$, the path steps to one of the $4$ equatorial vertices ($4$ choices). Before stepping directly to $S$, it may traverse $0$ equatorial edges ($1$ way) or walk $1, 2,$ or $3$ edges clockwise or counterclockwise around the equator ($2$ ways each). That gives $1 + 2 + 2 + 2 = 7$ paths per starting equatorial vertex, for $4 \\times 7 = 28$ simple paths.',
+    diagramId: 'paperF_octahedron_paths',
   },
   {
     id: 'F-CG-18',
@@ -536,5 +547,6 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Simplified fraction, e.g. 3/4',
     solution:
       'Let $p_n$ be the probability of being at $A$ after $n$ steps. If the token is at $A$, it leaves with probability $1$; if it is not at $A$, it moves to $A$ with probability $\\dfrac{1}{3}$. Thus $p_0 = 1$ and $p_{n+1} = \\dfrac{1}{3}(1 - p_n)$, giving $p_1 = 0$, $p_2 = \\dfrac{1}{3}$, $p_3 = \\dfrac{2}{9}$, and $p_4 = \\dfrac{1}{3}\\left(1 - \\dfrac{2}{9}\\right) = \\dfrac{7}{27}$.',
+    diagramId: 'paperF_tetrahedron_walk',
   },
 ];

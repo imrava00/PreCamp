@@ -2,6 +2,9 @@ import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent }
 import {
   ArrowLeft,
   ArrowRight,
+  Clock,
+  Eye,
+  EyeOff,
   Flag,
   Send,
   AlertTriangle,
@@ -11,6 +14,7 @@ import { QuestionDiagram } from './QuestionDiagram';
 import { MathText, formatUnitLatex } from './MathText';
 import type { Question, StudentRecord } from '../types';
 import { toMathPreviewLatex } from '../utils/answerCheck';
+import { formatClock } from '../utils/personalization';
 
 interface WorksheetViewProps {
   student: StudentRecord;
@@ -19,6 +23,7 @@ interface WorksheetViewProps {
   answers: Record<string, string>;
   flaggedIds: string[];
   currentIndex: number;
+  elapsedSeconds: number;
   onChangeAnswer: (questionId: string, value: string) => void;
   onClearAnswer: (questionId: string) => void;
   onToggleFlag: (questionId: string) => void;
@@ -34,6 +39,7 @@ export function WorksheetView({
   answers,
   flaggedIds,
   currentIndex,
+  elapsedSeconds,
   onChangeAnswer,
   onClearAnswer,
   onToggleFlag,
@@ -42,6 +48,7 @@ export function WorksheetView({
   onExit,
 }: WorksheetViewProps) {
   const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [showTimer, setShowTimer] = useState(true);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const paperMeta = PAPER_MAP[student.paper];
@@ -105,9 +112,27 @@ export function WorksheetView({
           </span>
         </div>
 
-        <p className="text-xs font-medium text-gold-300 tabular-nums">
-          Untimed · {answeredCount}/{questions.length} answered
-        </p>
+        <div className="flex items-center gap-3 text-xs font-medium text-gold-300 tabular-nums">
+          <button
+            type="button"
+            onClick={() => setShowTimer((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-gold-500/30 bg-navy px-2.5 py-1 text-xs font-medium text-pure-white transition-colors hover:border-gold-400 hover:text-gold-300"
+            title={showTimer ? 'Hide elapsed timer' : 'Show elapsed timer'}
+          >
+            <Clock className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
+            <span className="font-mono">
+              {showTimer ? formatClock(elapsedSeconds) : 'Hidden'}
+            </span>
+            {showTimer ? (
+              <EyeOff className="h-3 w-3 text-cloud-300" aria-hidden="true" />
+            ) : (
+              <Eye className="h-3 w-3 text-cloud-300" aria-hidden="true" />
+            )}
+          </button>
+          <span>
+            Untimed · {answeredCount}/{questions.length} answered
+          </span>
+        </div>
       </div>
 
       {/* Main Two-Zone Layout */}

@@ -346,6 +346,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Triangle $ABM$ has base $AB = 12\\text{ cm}$ and perpendicular height equal to the side of the square, $12\\text{ cm}$, so $[ABM] = \\dfrac{1}{2} \\times 12 \\times 12 = 72\\text{ cm}^2$.',
+    diagramId: 'paperC_square_mid_abm',
   },
   {
     id: 'C-GE-10',
@@ -360,6 +361,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The curved arc has length $\\pi r = \\dfrac{22}{7} \\times 14 = 44\\text{ cm}$, and the diameter has length $2 \\times 14 = 28\\text{ cm}$. Total perimeter: $44 + 28 = 72\\text{ cm}$.',
+    diagramId: 'paperC_semicircle_14',
   },
   {
     id: 'C-GE-11',
@@ -374,6 +376,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The ring area is $\\pi(R^2 - r^2) = \\dfrac{22}{7}(14^2 - 7^2) = \\dfrac{22}{7}(196 - 49) = \\dfrac{22}{7} \\times 147 = 462\\text{ cm}^2$.',
+    diagramId: 'paperC_annulus_14_7',
   },
   {
     id: 'C-GE-12',
@@ -388,6 +391,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Let $\\angle B = \\angle C = \\beta$ and $\\angle CDE = x$. By exterior angles, $\\angle ADC = \\beta + 40^\\circ$ and $\\angle AED = \\beta + x$. Since $AD = AE$, $\\angle ADE = \\angle AED = \\beta + x$. Thus $\\angle ADC = \\angle ADE + x \\implies \\beta + 40^\\circ = \\beta + 2x \\implies x = 20^\\circ$.',
+    diagramId: 'paperC_iso_ade_40',
   },
   {
     id: 'C-GE-13',
@@ -402,6 +406,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The four nonoverlapping quarter circles combine into one full circle of radius $14\\text{ cm}$, with area $\\dfrac{22}{7} \\times 14^2 = 616\\text{ cm}^2$. Subtracting from the square’s area gives $28^2 - 616 = 784 - 616 = 168\\text{ cm}^2$.',
+    diagramId: 'paperC_four_quarters_28',
   },
   {
     id: 'C-GE-14',
@@ -416,6 +421,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'The diagonal of the square equals the diameter of the circle, $d = 20\\text{ cm}$. The area of a square is $\\dfrac{d^2}{2} = \\dfrac{20^2}{2} = 200\\text{ cm}^2$.',
+    diagramId: 'paperC_inscribed_square_10',
   },
   {
     id: 'C-GE-15',
@@ -430,6 +436,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Because triangles sharing heights along $AC$ or $BD$ have equal area ratios, $[ABE] \\cdot [CDE] = [BCE] \\cdot [ADE]$. Thus $15 \\times 40 = 25 \\times [ADE] \\implies [ADE] = 600 \\div 25 = 24\\text{ cm}^2$.',
+    diagramId: 'paperC_quad_diag_15_25_40',
   },
   {
     id: 'C-GE-16',
@@ -444,6 +451,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'Triangles $ABD$ and $ABC$ share the same altitude from $A$, so $[ABD] = \\dfrac{2}{2 + 3}[ABC] = \\dfrac{2}{5}(60) = 24\\text{ cm}^2$. Since $E$ is the midpoint of $AD$, $[BDE] = \\dfrac{1}{2}[ABD] = 12\\text{ cm}^2$.',
+    diagramId: 'paperC_tri_ratio_2_3_mid',
   },
 
   // Combinatorics (8: 1 Foundation, 4 Intermediate, 3 Challenge)
@@ -512,6 +520,7 @@ export const PAPER_C_EXTRA_QUESTIONS: Question[] = [
     answerHint: 'Enter a whole number',
     solution:
       'A valid triangle chooses either $2$ points from the top line and $1$ from the bottom ($\\binom{5}{2} \\times 6 = 60$), or $1$ from the top and $2$ from the bottom ($5 \\times \\binom{6}{2} = 75$). Total: $60 + 75 = 135$.',
+    diagramId: 'paperC_parallel_5_6_pts',
   },
   {
     id: 'C-CO-14',
