@@ -12,19 +12,28 @@ import {
 } from 'lucide-react';
 import { QuestionDiagram } from './QuestionDiagram';
 import { MathText, formatUnitLatex, stripMathFormatting } from './MathText';
+import { PaperRankingCard } from './PaperRankingCard';
 import { toMathPreviewLatex } from '../utils/answerCheck';
-import type { DiagnosticReport } from '../types';
+import type { DiagnosticReport, PaperRankingResponse } from '../types';
 
 type ReviewFilter = 'all' | 'correct' | 'wrong' | 'empty' | 'flagged';
 
 interface ReportViewProps {
   report: DiagnosticReport;
+  ranking: PaperRankingResponse | null;
+  rankingLoading: boolean;
+  rankingError: string | null;
+  onRefreshRanking: () => void;
   onRetake: () => void;
   onSwitchStudent: () => void;
 }
 
 export function ReportView({
   report,
+  ranking,
+  rankingLoading,
+  rankingError,
+  onRefreshRanking,
   onRetake,
   onSwitchStudent,
 }: ReportViewProps) {
@@ -56,6 +65,9 @@ export function ReportView({
       `Level: ${report.paperTitle} (${report.gradesBand}) · ${report.grade}`,
       `Variant: ${report.variantCode}`,
       `Score: ${report.score}/${report.totalQuestions} (${report.accuracy}%)`,
+      ...(ranking && ranking.myRank !== null
+        ? [`${report.paperTitle} Rank: #${ranking.myRank} of ${ranking.totalParticipants}`]
+        : []),
       ``,
       `Topic Breakdown:`,
       ...report.topicBreakdown.map(
@@ -160,8 +172,8 @@ export function ReportView({
           </p>
         </div>
 
-        {/* 3-Column Summary Strip */}
-        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        {/* 4-Column Summary Strip */}
+        <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="text-xs text-cloud-300/80">Total score</p>
             <p className="mt-1 font-mono text-3xl font-semibold text-gold-400 tabular-nums">
@@ -178,6 +190,23 @@ export function ReportView({
             </p>
           </div>
           <div>
+            <p className="text-xs text-cloud-300/80">{report.paperTitle} rank</p>
+            <p className="mt-1 font-mono text-3xl font-semibold text-gold-400 tabular-nums">
+              {ranking && ranking.myRank !== null ? (
+                <>
+                  #{ranking.myRank}
+                  <span className="text-lg font-normal text-cloud-300/70">
+                    /{ranking.totalParticipants}
+                  </span>
+                </>
+              ) : rankingLoading ? (
+                <span className="text-base font-medium text-cloud-300">Updating...</span>
+              ) : (
+                <span className="text-lg font-normal text-cloud-300/70">—</span>
+              )}
+            </p>
+          </div>
+          <div>
             <p className="text-xs text-cloud-300/80">Top focus area</p>
             <p
               className={`mt-1.5 text-base font-semibold leading-snug ${
@@ -191,6 +220,18 @@ export function ReportView({
           </div>
         </div>
       </section>
+
+      {/* Paper Ranking List (Censored Names & Scores Only) */}
+      <div className="mt-6">
+        <PaperRankingCard
+          paperTitle={report.paperTitle}
+          gradesBand={report.gradesBand}
+          ranking={ranking}
+          loading={rankingLoading}
+          error={rankingError}
+          onRefresh={onRefreshRanking}
+        />
+      </div>
 
       {/* Weak Area Diagnosis Spotlight */}
       <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8">

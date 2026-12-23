@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BriefingView } from './components/BriefingView';
 import { PortalView } from './components/PortalView';
 import { ReportView } from './components/ReportView';
@@ -7,6 +7,7 @@ import { EMBEDDED_ROSTER } from './data/roster';
 import type {
   AppView,
   DiagnosticReport,
+  PaperRankingResponse,
   Question,
   SavedSession,
   StudentRecord,
@@ -25,6 +26,7 @@ import {
   saveReport,
   saveSession,
 } from './utils/personalization';
+import { fetchPaperRanking, submitPaperRanking } from './utils/rankingsApi';
 
 export default function App() {
   const [view, setView] = useState<AppView>('portal');
@@ -36,6 +38,32 @@ export default function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [savedSession, setSavedSession] = useState<SavedSession | null>(null);
   const [activeReport, setActiveReport] = useState<DiagnosticReport | null>(null);
+  const [ranking, setRanking] = useState<PaperRankingResponse | null>(null);
+  const [rankingLoading, setRankingLoading] = useState(false);
+  const [rankingError, setRankingError] = useState<string | null>(null);
+  const rankingReqRef = useRef(0);
+
+  const loadRankingForStudent = useCallback(async (student: StudentRecord) => {
+    const reqId = ++rankingReqRef.current;
+    setRankingLoading(true);
+    setRankingError(null);
+    try {
+      const data = await fetchPaperRanking(student.paper, student.email);
+      if (rankingReqRef.current === reqId) {
+        setRanking(data);
+      }
+    } catch (err) {
+      if (rankingReqRef.current === reqId) {
+        setRankingError(
+          err instanceof Error ? err.message : 'Unable to load paper ranking.'
+        );
+      }
+    } finally {
+      if (rankingReqRef.current === reqId) {
+        setRankingLoading(false);
+      }
+    }
+  }, []);
 
   // Persist active worksheet progress whenever state changes
   useEffect(() => {
@@ -94,11 +122,14 @@ export default function App() {
       setQuestions(validSession && restoredQuestions ? restoredQuestions : built);
       setSavedSession(validSession);
       setActiveReport(existingReport);
+      setRanking(null);
+      setRankingError(null);
       setView('briefing');
+      void loadRankingForStudent(match);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return { ok: true };
     },
-    []
+    [loadRankingForStudent]
   );
 
   const handleStartFresh = useCallback(() => {
@@ -177,6 +208,34 @@ export default function App() {
     setActiveReport(report);
     setView('report');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const reqId = ++rankingReqRef.current;
+    setRankingLoading(true);
+    setRankingError(null);
+    void submitPaperRanking(
+      activeStudent.email,
+      questions.map((q) => q.id),
+      answers
+    )
+      .then((data) => {
+        if (rankingReqRef.current === reqId) {
+          setRanking(data);
+        }
+      })
+      .catch((err) => {
+        if (rankingReqRef.current === reqId) {
+          setRankingError(
+            err instanceof Error
+              ? err.message
+              : 'Unable to save score to paper ranking.'
+          );
+        }
+      })
+      .finally(() => {
+        if (rankingReqRef.current === reqId) {
+          setRankingLoading(false);
+        }
+      });
   }, [activeStudent, answers, attempt, flaggedIds, questions]);
 
   const handleExitWorksheet = useCallback(() => {
@@ -188,6 +247,7 @@ export default function App() {
   }, [activeStudent]);
 
   const handleSwitchStudent = useCallback(() => {
+    rankingReqRef.current += 1;
     setActiveStudent(null);
     setAttempt(0);
     setQuestions([]);
@@ -195,6 +255,9 @@ export default function App() {
     setFlaggedIds([]);
     setSavedSession(null);
     setActiveReport(null);
+    setRanking(null);
+    setRankingLoading(false);
+    setRankingError(null);
     setView('portal');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -263,6 +326,10 @@ export default function App() {
             variantCode={activeVariantCode}
             savedSession={savedSession}
             previousReport={activeReport}
+            ranking={ranking}
+            rankingLoading={rankingLoading}
+            rankingError={rankingError}
+            onRefreshRanking={() => void loadRankingForStudent(activeStudent)}
             onStartFresh={handleStartFresh}
             onResume={handleResume}
             onViewReport={() => {
@@ -293,6 +360,14 @@ export default function App() {
         {view === 'report' && activeReport && (
           <ReportView
             report={activeReport}
+            ranking={ranking}
+            rankingLoading={rankingLoading}
+            rankingError={rankingError}
+            onRefreshRanking={() => {
+              if (activeStudent) {
+                void loadRankingForStudent(activeStudent);
+              }
+            }}
             onRetake={handleStartFresh}
             onSwitchStudent={handleSwitchStudent}
           />

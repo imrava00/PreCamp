@@ -1,6 +1,12 @@
 import { ArrowLeft, ArrowRight, FileCheck2, RotateCcw } from 'lucide-react';
 import { PAPER_MAP } from '../data/papers';
-import type { DiagnosticReport, SavedSession, StudentRecord } from '../types';
+import { PaperRankingCard } from './PaperRankingCard';
+import type {
+  DiagnosticReport,
+  PaperRankingResponse,
+  SavedSession,
+  StudentRecord,
+} from '../types';
 
 interface BriefingViewProps {
   student: StudentRecord;
@@ -8,6 +14,10 @@ interface BriefingViewProps {
   variantCode: string;
   savedSession: SavedSession | null;
   previousReport: DiagnosticReport | null;
+  ranking: PaperRankingResponse | null;
+  rankingLoading: boolean;
+  rankingError: string | null;
+  onRefreshRanking: () => void;
   onStartFresh: () => void;
   onResume: () => void;
   onViewReport: () => void;
@@ -20,6 +30,10 @@ export function BriefingView({
   variantCode,
   savedSession,
   previousReport,
+  ranking,
+  rankingLoading,
+  rankingError,
+  onRefreshRanking,
   onStartFresh,
   onResume,
   onViewReport,
@@ -161,7 +175,18 @@ export function BriefingView({
         </div>
       </div>
 
-      <p className="mt-4 text-center text-xs text-cloud-300/75">
+      <div className="mt-6">
+        <PaperRankingCard
+          paperTitle={paperMeta.title}
+          gradesBand={paperMeta.grades}
+          ranking={ranking}
+          loading={rankingLoading}
+          error={rankingError}
+          onRefresh={onRefreshRanking}
+        />
+      </div>
+
+      <p className="mt-5 text-center text-xs text-cloud-300/75">
         Progress saves automatically in this browser. Questions are written by Imanuel Rava; if you have any questions, please contact{' '}
         <a
           href="https://wa.me/6281380925935"

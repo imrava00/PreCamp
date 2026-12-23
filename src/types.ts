@@ -161,4 +161,20 @@ export interface DiagnosticReport {
   variantCode: string;
 }
 
+export interface RankingEntry {
+  rank: number;
+  censoredName: string;
+  score: number;
+  totalQuestions: number;
+  isCurrentStudent: boolean;
+}
+
+export interface PaperRankingResponse {
+  paper: PaperCode;
+  totalParticipants: number;
+  myRank: number | null;
+  myScore: number | null;
+  rankings: RankingEntry[];
+}
+
 export type AppView = 'portal' | 'briefing' | 'worksheet' | 'report';
