@@ -15,9 +15,13 @@ import {
   buildStudentWorksheet,
   clearSession,
   evaluateWorksheet,
+  getQuestionsByIds,
+  getVariantCode,
+  loadAttemptCount,
   loadReport,
   loadSession,
   normalizeEmail,
+  saveAttemptCount,
   saveReport,
   saveSession,
 } from './utils/personalization';
@@ -25,6 +29,7 @@ import {
 export default function App() {
   const [view, setView] = useState<AppView>('portal');
   const [activeStudent, setActiveStudent] = useState<StudentRecord | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flaggedIds, setFlaggedIds] = useState<string[]>([]);
@@ -42,11 +47,13 @@ export default function App() {
       answers,
       flaggedIds,
       currentIndex,
+      attempt,
     };
     saveSession(session);
   }, [
     view,
     activeStudent,
+    attempt,
     questions,
     answers,
     flaggedIds,
@@ -66,18 +73,25 @@ export default function App() {
         };
       }
 
-      const built = buildStudentWorksheet(match);
+      const storedAttempt = loadAttemptCount(match.email);
       const existingSession = loadSession(match.email);
+      const restoredQuestions =
+        existingSession && existingSession.paper === match.paper
+          ? getQuestionsByIds(existingSession.questionIds)
+          : null;
+      const built = buildStudentWorksheet(match, storedAttempt);
       const validSession =
         existingSession &&
-        existingSession.paper === match.paper &&
-        existingSession.questionIds.length === built.length
+        restoredQuestions &&
+        restoredQuestions.length === built.length
           ? existingSession
           : null;
+      const activeAttempt = validSession?.attempt ?? storedAttempt;
       const existingReport = loadReport(match.email);
 
       setActiveStudent(match);
-      setQuestions(built);
+      setAttempt(activeAttempt);
+      setQuestions(validSession && restoredQuestions ? restoredQuestions : built);
       setSavedSession(validSession);
       setActiveReport(existingReport);
       setView('briefing');
@@ -90,7 +104,13 @@ export default function App() {
   const handleStartFresh = useCallback(() => {
     if (!activeStudent) return;
     clearSession(activeStudent.email);
-    const built = buildStudentWorksheet(activeStudent);
+    const shouldAdvanceAttempt = Boolean(savedSession || activeReport);
+    const nextAttempt = shouldAdvanceAttempt ? attempt + 1 : attempt;
+    if (shouldAdvanceAttempt) {
+      saveAttemptCount(activeStudent.email, nextAttempt);
+      setAttempt(nextAttempt);
+    }
+    const built = buildStudentWorksheet(activeStudent, nextAttempt);
     setQuestions(built);
     setAnswers({});
     setFlaggedIds([]);
@@ -98,21 +118,26 @@ export default function App() {
     setSavedSession(null);
     setView('worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeStudent]);
+  }, [activeReport, activeStudent, attempt, savedSession]);
 
   const handleResume = useCallback(() => {
     if (!savedSession || !activeStudent) return;
+    const restored = getQuestionsByIds(savedSession.questionIds);
+    const activeQuestions =
+      restored && restored.length > 0 ? restored : questions;
+    setQuestions(activeQuestions);
+    setAttempt(savedSession.attempt ?? attempt);
     setAnswers(savedSession.answers);
     setFlaggedIds(savedSession.flaggedIds);
     setCurrentIndex(
       Math.min(
         Math.max(0, savedSession.currentIndex),
-        Math.max(0, questions.length - 1)
+        Math.max(0, activeQuestions.length - 1)
       )
     );
     setView('worksheet');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeStudent, questions.length, savedSession]);
+  }, [activeStudent, attempt, questions, savedSession]);
 
   const handleChangeAnswer = useCallback(
     (questionId: string, value: string) => {
@@ -143,7 +168,8 @@ export default function App() {
       activeStudent,
       questions,
       answers,
-      flaggedIds
+      flaggedIds,
+      attempt
     );
     saveReport(report);
     clearSession(activeStudent.email);
@@ -151,7 +177,7 @@ export default function App() {
     setActiveReport(report);
     setView('report');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeStudent, answers, flaggedIds, questions]);
+  }, [activeStudent, answers, attempt, flaggedIds, questions]);
 
   const handleExitWorksheet = useCallback(() => {
     if (activeStudent) {
@@ -163,6 +189,7 @@ export default function App() {
 
   const handleSwitchStudent = useCallback(() => {
     setActiveStudent(null);
+    setAttempt(0);
     setQuestions([]);
     setAnswers({});
     setFlaggedIds([]);
@@ -180,6 +207,10 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 30);
   };
+
+  const activeVariantCode = activeStudent
+    ? getVariantCode(activeStudent, attempt)
+    : '';
 
   return (
     <div className="flex min-h-screen flex-col bg-navy-deep text-pure-white">
@@ -229,6 +260,7 @@ export default function App() {
           <BriefingView
             student={activeStudent}
             questionCount={questions.length}
+            variantCode={activeVariantCode}
             savedSession={savedSession}
             previousReport={activeReport}
             onStartFresh={handleStartFresh}
@@ -244,6 +276,7 @@ export default function App() {
         {view === 'worksheet' && activeStudent && (
           <WorksheetView
             student={activeStudent}
+            variantCode={activeVariantCode}
             questions={questions}
             answers={answers}
             flaggedIds={flaggedIds}

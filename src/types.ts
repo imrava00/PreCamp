@@ -123,6 +123,7 @@ export interface SavedSession {
   answers: Record<string, string>;
   flaggedIds: string[];
   currentIndex: number;
+  attempt?: number;
 }
 
 export interface TopicDiagnostic {

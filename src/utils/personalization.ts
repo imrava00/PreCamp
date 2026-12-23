@@ -11,6 +11,17 @@ import { isOpenEndedCorrect } from './answerCheck';
 
 const SESSION_PREFIX = 'seamo_x_session_v19_';
 const REPORT_PREFIX = 'seamo_x_report_v19_';
+const ATTEMPT_PREFIX = 'seamo_x_attempt_v20_';
+
+const QUESTION_BY_ID = new Map<string, Question>(
+  QUESTION_BANK.map((q) => [q.id, q])
+);
+
+const DIFFICULTY_ORDER: Question['difficulty'][] = [
+  'Foundation',
+  'Intermediate',
+  'Challenge',
+];
 
 export function normalizeEmail(email: string): string {
   return email.trim().toLowerCase();
@@ -48,47 +59,91 @@ function deterministicShuffle<T>(items: T[], rng: () => number): T[] {
 }
 
 /**
- * Generates a short human-readable variant code uniquely tied to a student email + paper
- * (e.g., "C-48F2") so organizers can distinguish each student's question order.
+ * Generates a short human-readable variant code uniquely tied to a student email,
+ * paper, and attempt (e.g., "C-48F2") so organizers can identify each student's
+ * unique 40-question draw.
  */
-export function getVariantCode(student: StudentRecord): string {
-  const seed = hashString(`${normalizeEmail(student.email)}:${student.paper}`);
+export function getVariantCode(student: StudentRecord, attempt = 0): string {
+  const seed = hashString(
+    `${normalizeEmail(student.email)}:${student.paper}:v2:${attempt}`
+  );
   const hex = seed.toString(16).toUpperCase().padStart(8, '0').slice(0, 4);
   return `${student.paper}-${hex}`;
 }
 
 /**
- * Builds the student-specific open-ended worksheet for a given student record.
- * Deterministically shuffles question order within difficulty tiers using a seed
- * derived from the student's email.
+ * Builds a unique, topic-and-difficulty-balanced 40-question worksheet sampled
+ * from the paper's 80-question bank for a given student and attempt.
+ * Each (topic, difficulty) bucket in the 80-question bank is exactly 2x the target
+ * paper size, so stratified sampling picks half of each bucket and then shuffles
+ * within each difficulty tier (Foundation -> Intermediate -> Challenge).
  */
-export function buildStudentWorksheet(student: StudentRecord): Question[] {
+export function buildStudentWorksheet(
+  student: StudentRecord,
+  attempt = 0
+): Question[] {
   const normalized = normalizeEmail(student.email);
-  const seed = hashString(`${normalized}:seamo-x:${student.paper}`);
+  const seed = hashString(
+    `${normalized}:seamo-x:${student.paper}:v2:${attempt}`
+  );
   const rng = createRng(seed);
 
+  const paperMeta = PAPER_MAP[student.paper];
   const pool = QUESTION_BANK.filter((q) => q.paper === student.paper);
+  const targetCount = paperMeta.questionCount;
+
+  let selected: Question[];
+
+  if (pool.length <= targetCount) {
+    selected = [...pool];
+  } else {
+    selected = [];
+    for (const topicMeta of paperMeta.topics) {
+      for (const difficulty of DIFFICULTY_ORDER) {
+        const bucket = pool.filter(
+          (q) => q.topic === topicMeta.name && q.difficulty === difficulty
+        );
+        if (bucket.length === 0) continue;
+        const pickCount = Math.round((bucket.length * targetCount) / pool.length);
+        const shuffledBucket = deterministicShuffle(bucket, rng);
+        selected.push(...shuffledBucket.slice(0, pickCount));
+      }
+    }
+  }
+
   const foundation = deterministicShuffle(
-    pool.filter((q) => q.difficulty === 'Foundation'),
+    selected.filter((q) => q.difficulty === 'Foundation'),
     rng
   );
   const intermediate = deterministicShuffle(
-    pool.filter((q) => q.difficulty === 'Intermediate'),
+    selected.filter((q) => q.difficulty === 'Intermediate'),
     rng
   );
   const challenge = deterministicShuffle(
-    pool.filter((q) => q.difficulty === 'Challenge'),
+    selected.filter((q) => q.difficulty === 'Challenge'),
     rng
   );
 
   return [...foundation, ...intermediate, ...challenge];
 }
 
+/** Restores exact questions from saved IDs, returning null if any ID is invalid. */
+export function getQuestionsByIds(ids: string[]): Question[] | null {
+  const resolved: Question[] = [];
+  for (const id of ids) {
+    const q = QUESTION_BY_ID.get(id);
+    if (!q) return null;
+    resolved.push(q);
+  }
+  return resolved;
+}
+
 export function evaluateWorksheet(
   student: StudentRecord,
   questions: Question[],
   answers: Record<string, string>,
-  flaggedIds: string[]
+  flaggedIds: string[],
+  attempt = 0
 ): DiagnosticReport {
   const paperMeta = PAPER_MAP[student.paper];
   const flaggedSet = new Set(flaggedIds);
@@ -173,11 +228,34 @@ export function evaluateWorksheet(
     weakestTopics,
     topicBreakdown,
     reviewItems,
-    variantCode: getVariantCode(student),
+    variantCode: getVariantCode(student, attempt),
   };
 }
 
-/* ---------- Session & Report Local Persistence ---------- */
+/* ---------- Session, Attempt & Report Local Persistence ---------- */
+
+export function loadAttemptCount(email: string): number {
+  try {
+    const raw = window.localStorage.getItem(
+      `${ATTEMPT_PREFIX}${normalizeEmail(email)}`
+    );
+    const parsed = raw ? Number.parseInt(raw, 10) : 0;
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function saveAttemptCount(email: string, attempt: number): void {
+  try {
+    window.localStorage.setItem(
+      `${ATTEMPT_PREFIX}${normalizeEmail(email)}`,
+      String(attempt)
+    );
+  } catch {
+    // Ignore storage quota issues
+  }
+}
 
 export function saveSession(session: SavedSession): void {
   try {

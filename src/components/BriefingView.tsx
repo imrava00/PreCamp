@@ -1,11 +1,11 @@
 import { ArrowLeft, ArrowRight, FileCheck2, RotateCcw } from 'lucide-react';
 import { PAPER_MAP } from '../data/papers';
 import type { DiagnosticReport, SavedSession, StudentRecord } from '../types';
-import { getVariantCode } from '../utils/personalization';
 
 interface BriefingViewProps {
   student: StudentRecord;
   questionCount: number;
+  variantCode: string;
   savedSession: SavedSession | null;
   previousReport: DiagnosticReport | null;
   onStartFresh: () => void;
@@ -17,6 +17,7 @@ interface BriefingViewProps {
 export function BriefingView({
   student,
   questionCount,
+  variantCode,
   savedSession,
   previousReport,
   onStartFresh,
@@ -25,7 +26,6 @@ export function BriefingView({
   onSwitchStudent,
 }: BriefingViewProps) {
   const paperMeta = PAPER_MAP[student.paper];
-  const variantCode = getVariantCode(student);
   const answeredInSession = savedSession
     ? Object.values(savedSession.answers).filter((v) => v.trim().length > 0).length
     : 0;

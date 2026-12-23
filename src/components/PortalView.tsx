@@ -205,10 +205,10 @@ export function PortalView({ onAccessEmail }: PortalViewProps) {
                 02
               </p>
               <h3 className="mt-2.5 text-base font-semibold text-pure-white">
-                Personal variant order
+                Unique random paper
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-cloud-200/85">
-                Each student gets a unique variant code and ordered set of 40 open ended problems.
+                Each student receives a unique variant code and a balanced random set of 40 open ended problems drawn from an 80 question bank.
               </p>
             </div>
             <div className="border-t border-gold-500/35 pt-5">

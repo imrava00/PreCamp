@@ -11,10 +11,10 @@ import { QuestionDiagram } from './QuestionDiagram';
 import { MathText, formatUnitLatex } from './MathText';
 import type { Question, StudentRecord } from '../types';
 import { toMathPreviewLatex } from '../utils/answerCheck';
-import { getVariantCode } from '../utils/personalization';
 
 interface WorksheetViewProps {
   student: StudentRecord;
+  variantCode: string;
   questions: Question[];
   answers: Record<string, string>;
   flaggedIds: string[];
@@ -29,6 +29,7 @@ interface WorksheetViewProps {
 
 export function WorksheetView({
   student,
+  variantCode,
   questions,
   answers,
   flaggedIds,
@@ -99,7 +100,7 @@ export function WorksheetView({
           <span className="text-cloud-300">
             {paperMeta.title} ({paperMeta.grades}) · Variant{' '}
             <span className="font-mono text-gold-400">
-              {getVariantCode(student)}
+              {variantCode}
             </span>
           </span>
         </div>
