@@ -71,7 +71,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 2',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'PaperA@camp.com',
+    name: 'Paper A Student',
+    paper: 'A',
+    grade: 'Grade 2',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper B (Grades 3–4)
   {
     email: 'ciska_wijaya@hotmail.com',
@@ -178,7 +184,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 3',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'PaperB@camp.com',
+    name: 'Paper B Student',
+    paper: 'B',
+    grade: 'Grade 4',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper C (Grades 5–6)
   {
     email: 'jadenshawnpiellor@gmail.com',
@@ -257,7 +269,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 5',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'PaperC@camp.com',
+    name: 'Paper C Student',
+    paper: 'C',
+    grade: 'Grade 6',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper D (Grades 7–8)
   {
     email: '15960002@student.jny.sch.id',
@@ -350,7 +368,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 7',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'PaperD@camp.com',
+    name: 'Paper D Student',
+    paper: 'D',
+    grade: 'Grade 8',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper E (Grades 9–10)
   {
     email: 'joshtuuk@gmail.com',
@@ -394,7 +418,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 10',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'PaperE@camp.com',
+    name: 'Paper E Student',
+    paper: 'E',
+    grade: 'Grade 10',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper F (Grades 11–12)
   {
     email: 'noelrustanto3@gmail.com',
@@ -411,8 +441,8 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     cohort: 'SEAMO X Camp',
   },
   {
-    email: 'Testing',
-    name: 'Testing',
+    email: 'PaperF@camp.com',
+    name: 'Paper F Student',
     paper: 'F',
     grade: 'Grade 11',
     cohort: 'SEAMO X Camp',
