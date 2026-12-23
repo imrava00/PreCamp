@@ -185,9 +185,9 @@ export const PAPER_LIST: PaperMeta[] = [
           'Link 3D pyramid circumradii with Ptolemy’s theorem, Power of a Point, tangent circles, Stewart’s theorem, and trig roots.',
       },
       {
-        name: 'Combinatorics, Graph/Path Counting & Game Logic',
+        name: 'Combinatorics, Counting & Game Logic',
         focusAdvice:
-          'Practice chord intersections, circular symmetry, grid transfer matrices, capped Stars and Bars, Eulerian trails, and backward induction.',
+          'Practice chord intersections, circular symmetry, rook boards, capped Stars and Bars, Inclusion–Exclusion, probability, and backward induction.',
       },
     ],
   },

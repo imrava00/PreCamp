@@ -423,12 +423,12 @@ export const PAPER_F_QUESTIONS: Question[] = [
   },
 
   /* =========================================================================
-   * 4. COMBINATORICS, GRAPH/PATH COUNTING & GAME LOGIC (10 Questions)
+   * 4. COMBINATORICS, COUNTING & GAME LOGIC (10 Questions)
    * ========================================================================= */
   {
     id: 'F-CG-1',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Eight distinct points are marked on a circle. How many unordered sets of $3$ chords can be drawn using $6$ distinct endpoints (leaving $2$ points unused) such that <strong>exactly one pair</strong> of chords intersects inside the circle?',
@@ -442,7 +442,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-2',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Fifteen chairs numbered $1$ through $15$ are arranged evenly around a circular table. How many ways are there to choose $4$ chairs so that there are <strong>at least $2$ unchosen chairs</strong> between any two chosen chairs along the circle?',
@@ -455,7 +455,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-3',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'A $2 \\times 6$ rectangular grid consists of $12$ unit squares arranged in $2$ rows and $6$ columns. How many ways are there to shade a subset of the squares (including the empty subset) so that <strong>no two shaded squares share an edge</strong>?',
@@ -468,7 +468,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-4',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'How many $4$ tuples of integers $(x_1, x_2, x_3, x_4)$ satisfy $$x_1 + x_2 + x_3 + x_4 = 15$$ subject to $1 \\le x_1 \\le 5$, $1 \\le x_2 \\le 6$, $1 \\le x_3 \\le 7$, and $1 \\le x_4 \\le 8$?',
@@ -481,7 +481,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-5',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'How many $4$ tuples of <strong>positive</strong> integers $(a, b, c, d)$ satisfy $$a + b + c + d \\le 14$$ with $a \\le 5$ and $b \\le 5$?',
@@ -494,37 +494,35 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-6',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'The labeled house diagram below has $5$ vertices ($A, B, C, D, E$) and $8$ edges ($AB, BC, CD, DA, AC, BD, CE, DE$; diagonals $AC$ and $BD$ cross without creating a vertex). How many distinct <strong>Eulerian trails</strong> start at $A$, traverse every edge <strong>exactly once</strong>, and end at $B$?',
-    answer: '$44$',
-    acceptedAnswers: ['44'],
-    unit: 'trails',
+      'How many permutations $(a_1, a_2, a_3, a_4, a_5, a_6)$ of $\\{1, 2, 3, 4, 5, 6\\}$ satisfy $a_i \\neq i$ for every $i \\in \\{1, 2, 3, 4\\}$ (while $a_5$ and $a_6$ have no restriction)?',
+    answer: '$362$',
+    acceptedAnswers: ['362'],
     answerHint: 'Enter a whole number',
     solution:
-      'Vertices $A$ and $B$ have odd degree $3$ while $C, D, E$ have even degrees, so any Eulerian trail from $A$ ends at $B$. Notice that the roof path $C$-$E$-$D$ behaves like a second parallel edge between $C$ and $D$. Split by the first edge from $A$: (1) Starting $A \\to B$, the next step is $B \\to C$ or $B \\to D$ ($2$ symmetric cases). After $A \\to B \\to C$, the remaining edges must finish at $B$ via $D \\to B$; the $2$ parallel $CD$ edges can both be traversed before $C \\to A \\to D$ ($2$ ways), both after ($2$ ways), or split one before and one after ($2$ ways), giving $2 \\times 6 = 12$ trails. (2) Starting $A \\to C$ (symmetric to $A \\to D$): going $A \\to C \\to B$ leaves $4$ trails ($2$ choices for the rest of the base $\\times 2$ orders of the $CD$ edges), while crossing $C \\to D$ via either $CD$ or $CED$ ($2$ choices) leaves $6$ completions each, giving $4 + 12 = 16$ trails for $A \\to C$ and $16$ for $A \\to D$. Total $= 12 + 16 + 16 = 44$.',
-    diagramId: 'paperF_euler_house',
+      'Apply Inclusion–Exclusion on the $4$ forbidden fixed points $a_1 = 1,\\ a_2 = 2,\\ a_3 = 3,\\ a_4 = 4$. Fixing any $k$ of these $4$ positions leaves $(6 - k)!$ ways to arrange the remaining elements, so the count is $$\\sum_{k=0}^{4} (-1)^k \\binom{4}{k}(6 - k)! = 720 - 4(120) + 6(24) - 4(6) + 1(2) = 720 - 480 + 144 - 24 + 2 = 362.$$',
   },
   {
     id: 'F-CG-7',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'A bug walks along the edges of a cube from vertex $A$ to the diagonally opposite vertex $G$, never visiting any vertex more than once. How many distinct simple paths from $A$ to $G$ exist (of any length)?',
-    answer: '$18$',
-    acceptedAnswers: ['18'],
-    unit: 'paths',
+      'Six identical rooks are placed on the $6 \\times 6$ board shown below so that no two rooks share a row or column, and <strong>no rook</strong> is placed in either of the two shaded $2 \\times 2$ corner blocks (rows $1$–$2$, columns $1$–$2$; and rows $5$–$6$, columns $5$–$6$). How many valid placements exist?',
+    answer: '$152$',
+    acceptedAnswers: ['152'],
+    unit: 'ways',
     answerHint: 'Enter a whole number',
     solution:
-      'Label the cube as $\\{0, 1\\}^3$ with $A = (0,0,0)$ and $G = (1,1,1)$. Every path from $A$ to $G$ has odd length ($3$, $5$, or $7$). Start with $3$ choices for the first edge (say to $B = (1,0,0)$) and $2$ choices for the second edge (say to $C = (1,1,0)$): (1) Moving directly $C \\to G$ gives $3 \\times 2 = 6$ paths of length $3$. (2) Otherwise, from $C$ the bug must step to $D = (0,1,0)$ and then up to $H = (0,1,1)$ (forced, since $A$ and $C$ are visited). From $H$, stepping directly to $G$ gives $6$ paths of length $5$, while detouring $H \\to E(0,0,1) \\to F(1,0,1) \\to G$ gives $6$ Hamiltonian paths of length $7$. Total $= 6 + 6 + 6 = 18$.',
-    diagramId: 'paperF_cube_paths',
+      'Split by the number $k \\in \\{0, 1, 2\\}$ of rooks from rows $1$–$2$ that are placed in columns $5$–$6$ (since rows $1$–$2$ can only use columns $3$–$6$): (1) $k = 2$: rows $1$–$2$ fill columns $5$–$6$ in $2! = 2$ ways, leaving rows $3$–$6$ and columns $1$–$4$ completely unrestricted in $4! = 24$ ways ($2 \\times 24 = 48$). (2) $k = 1$: pick $1$ row from $\\{1, 2\\}$ and $1$ column from $\\{5, 6\\}$ ($2 \\times 2 = 4$ ways), place the other row of $\\{1, 2\\}$ into columns $\\{3, 4\\}$ ($2$ ways), place the remaining column of $\\{5, 6\\}$ into rows $\\{3, 4\\}$ ($2$ ways, since rows $5$–$6$ forbid it), and complete the remaining $3 \\times 3$ unrestricted rows and columns in $3! = 6$ ways ($4 \\times 2 \\times 2 \\times 6 = 96$). (3) $k = 0$: rows $1$–$2$ fill columns $3$–$4$ ($2$ ways), columns $5$–$6$ must fill rows $3$–$4$ ($2$ ways), and rows $5$–$6$ fill columns $1$–$2$ ($2$ ways), giving $2 \\times 2 \\times 2 = 8$. Total $= 48 + 96 + 8 = 152$.',
+    diagramId: 'paperF_rook_board_6x6',
   },
   {
     id: 'F-CG-8',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Five strictly rational council members, ranked $1$ (most senior) to $5$ (most junior), divide $100$ gold coins. The most senior survivor proposes an integer split of all $100$ coins, and all surviving members (including the proposer) vote. If <strong>strictly more than half</strong> vote Yes, it passes; otherwise the proposer is eliminated and the next member proposes. Each member prioritizes: (1) surviving, (2) maximizing gold, and (3) eliminating more senior members when gold is tied. How many gold coins does member $1$ keep?',
@@ -538,7 +536,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-9',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Alice and Bob play a game starting at the number $1$, with Alice moving first. On each turn, a player multiplies the current number by any integer in $\\{2, 3, 4, 5\\}$. The first player to produce a number $\\ge N$ wins. How many integers $N$ with $2 \\le N \\le 200$ give the <strong>second player</strong> (Bob) a winning strategy?',
@@ -551,7 +549,7 @@ export const PAPER_F_QUESTIONS: Question[] = [
   {
     id: 'F-CG-10',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'A $5$ member committee votes Yes or No (no abstentions) with voting weights $6, 4, 3, 2, 1$; a proposal passes if and only if the Yes weights sum to at least $9$. A member is <strong>pivotal</strong> in a passing vote if switching only that member from Yes to No makes the proposal fail. Across all $2^5 = 32$ voting profiles, how many pairs $(P, m)$ (profile $P$, member $m$) have that member pivotal?',

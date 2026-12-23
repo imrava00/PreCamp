@@ -415,11 +415,11 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
     diagramId: 'paperF_iso_oi_40_48',
   },
 
-  // ==================== COMBINATORICS, GRAPH/PATH COUNTING & GAME LOGIC (10) ====================
+  // ==================== COMBINATORICS, COUNTING & GAME LOGIC (10) ====================
   {
     id: 'F-CG-11',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Eight distinct points are placed on a circle. In how many ways can we draw $3$ chords with $6$ distinct endpoints (using $6$ of the $8$ points) such that no two of the $3$ chords intersect?',
@@ -432,7 +432,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-12',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Around a circular table there are $12$ numbered chairs. In how many ways can we choose $4$ chairs so that no two chosen chairs are adjacent?',
@@ -445,7 +445,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-13',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'How many $6$ letter strings formed from the alphabet $\\{A, B, C\\}$ contain no two consecutive A’s and no two consecutive B’s?',
@@ -458,7 +458,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-14',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Find the number of ordered $4$ tuples of integers $(a, b, c, d)$ such that $a + b + c + d = 16$ and $1 \\le a, b, c, d \\le 6$.',
@@ -471,7 +471,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-15',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Find the number of ordered $4$ tuples of positive integers $(a, b, c, d)$ satisfying $a + b + c + d \\le 12$.',
@@ -484,35 +484,35 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-16',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'The complete bipartite graph $K_{2, 4}$ has $2$ vertices on the left, $4$ vertices on the right, and an edge between every left vertex and every right vertex. How many spanning trees does $K_{2, 4}$ have?',
-    answer: '$32$',
-    acceptedAnswers: ['32'],
+      'Six distinct cards numbered $1, 2, 3, 4, 5, 6$ are distributed into three labeled boxes $A, B,$ and $C$ so that <strong>no box is empty</strong> and cards $1$ and $2$ do <strong>not</strong> end up in the same box. How many valid distributions exist?',
+    answer: '$390$',
+    acceptedAnswers: ['390'],
     answerHint: 'Whole number',
     solution:
-      'A spanning tree of $K_{2, 4}$ has $6 - 1 = 5$ edges and connects all $6$ vertices without cycles. Each of the $4$ right vertices must connect to at least one left vertex, so exactly one right vertex connects to both left vertices ($4$ choices) and each of the other $3$ right vertices connects to one of the $2$ left vertices ($2^3 = 8$ choices). Total $= 4 \\times 8 = 32$.',
-    diagramId: 'paperF_k24_graph',
+      'First place card $1$ into any of the $3$ boxes ($3$ choices) and card $2$ into either of the remaining $2$ boxes ($2$ choices), giving $3 \\times 2 = 6$ ways. At this stage, $2$ boxes are already nonempty and exactly $1$ box is still empty. The remaining $4$ cards ($3, 4, 5, 6$) can be assigned to the $3$ boxes in $3^4 = 81$ total ways, of which $2^4 = 16$ ways leave that third box empty. Thus there are $6 \\times (81 - 16) = 6 \\times 65 = 390$ valid distributions.',
   },
   {
     id: 'F-CG-17',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'An octahedron has $6$ vertices: North pole $N$, South pole $S$, and four equatorial vertices $A, B, C, D$ in cyclic order around the equator ($N$ and $S$ are each connected to $A, B, C, D$, and $A$-$B$-$C$-$D$-$A$ forms a $4$ cycle). How many simple paths (visiting no vertex more than once) start at $N$ and end at $S$?',
-    answer: '$28$',
-    acceptedAnswers: ['28'],
+      'On a coordinate grid, how many shortest paths connect $(0, 0)$ to $(6, 4)$ moving only $1$ unit right or $1$ unit up at each step, while avoiding <strong>both</strong> blocked points $(2, 1)$ and $(4, 2)$?',
+    answer: '$69$',
+    acceptedAnswers: ['69'],
+    unit: 'paths',
     answerHint: 'Whole number',
     solution:
-      'From $N$, the path steps to one of the $4$ equatorial vertices ($4$ choices). Before stepping directly to $S$, it may traverse $0$ equatorial edges ($1$ way) or walk $1, 2,$ or $3$ edges clockwise or counterclockwise around the equator ($2$ ways each). That gives $1 + 2 + 2 + 2 = 7$ paths per starting equatorial vertex, for $4 \\times 7 = 28$ simple paths.',
-    diagramId: 'paperF_octahedron_paths',
+      'Without restrictions, there are $\\binom{6 + 4}{4} = \\binom{10}{4} = 210$ paths. Apply Inclusion–Exclusion on the two blocked points: paths through $(2, 1)$ number $\\binom{3}{1}\\binom{7}{3} = 3 \\times 35 = 105$; paths through $(4, 2)$ number $\\binom{6}{2}\\binom{4}{2} = 15 \\times 6 = 90$; paths through both $(2, 1)$ and $(4, 2)$ number $\\binom{3}{1}\\binom{3}{1}\\binom{4}{2} = 3 \\times 3 \\times 6 = 54$. Hence the number of valid paths is $210 - 105 - 90 + 54 = 69$.',
+    diagramId: 'paperF_grid_6x4_avoid_two',
   },
   {
     id: 'F-CG-18',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Five rational pirates ranked $1$ (most senior) to $5$ (most junior) divide $120$ gold coins. The most senior surviving pirate proposes an integer division, and all surviving pirates (including the proposer) vote. A proposal passes only with a strict majority (more than half voting YES); otherwise the proposer is thrown overboard and the next senior pirate proposes. Each pirate prioritizes: (1) surviving, (2) maximizing coins, and (3) throwing another pirate overboard on a coin tie. How many coins does Pirate $1$ keep?',
@@ -525,7 +525,7 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-19',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
       'Alice and Bob play a game starting with a single pile of $N$ stones. On each turn, a player removes $1, 3,$ or $4$ stones, and the player taking the last stone wins. Alice moves first. For how many integers $N \\in \\{1, 2, \\dots, 100\\}$ does Bob have a winning strategy?',
@@ -538,15 +538,14 @@ export const PAPER_F_EXTRA_QUESTIONS: Question[] = [
   {
     id: 'F-CG-20',
     paper: 'F',
-    topic: 'Combinatorics, Graph/Path Counting & Game Logic',
+    topic: 'Combinatorics, Counting & Game Logic',
     difficulty: 'Challenge',
     prompt:
-      'A token starts at vertex $A$ of a regular tetrahedron $ABCD$. At each step, the token moves uniformly at random to one of the $3$ adjacent vertices. What is the probability that the token is back at vertex $A$ after $4$ steps?',
+      'Four players $A, B, C,$ and $D$ stand in a circle playing a passing game. Player $A$ starts with the ball, and on each turn the player holding the ball passes it uniformly at random to one of the other $3$ players. What is the probability that Player $A$ holds the ball again after $4$ passes?',
     answer: '$\\dfrac{7}{27}$',
     acceptedAnswers: ['7/27'],
     answerHint: 'Simplified fraction, e.g. 3/4',
     solution:
-      'Let $p_n$ be the probability of being at $A$ after $n$ steps. If the token is at $A$, it leaves with probability $1$; if it is not at $A$, it moves to $A$ with probability $\\dfrac{1}{3}$. Thus $p_0 = 1$ and $p_{n+1} = \\dfrac{1}{3}(1 - p_n)$, giving $p_1 = 0$, $p_2 = \\dfrac{1}{3}$, $p_3 = \\dfrac{2}{9}$, and $p_4 = \\dfrac{1}{3}\\left(1 - \\dfrac{2}{9}\\right) = \\dfrac{7}{27}$.',
-    diagramId: 'paperF_tetrahedron_walk',
+      'Let $p_n$ be the probability that Player $A$ holds the ball after $n$ passes. If Player $A$ has the ball, it always leaves $A$ on the next pass; if another player has the ball, it reaches $A$ with probability $\\dfrac{1}{3}$. Thus $p_0 = 1$ and $p_{n+1} = \\dfrac{1}{3}(1 - p_n)$, giving $p_1 = 0$, $p_2 = \\dfrac{1}{3}$, $p_3 = \\dfrac{2}{9}$, and $p_4 = \\dfrac{1}{3}\\left(1 - \\dfrac{2}{9}\\right) = \\dfrac{7}{27}$.',
   },
 ];

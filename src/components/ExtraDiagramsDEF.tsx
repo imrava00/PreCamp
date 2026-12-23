@@ -607,73 +607,37 @@ export function ExtraDiagramsDEF({ id }: { id: DiagramId }) {
         </svg>
       )}
 
-      {id === 'paperF_k24_graph' && (
-        <svg viewBox="0 0 270 184" className="h-auto w-full max-w-[265px]" role="img" aria-label="Complete bipartite graph K2,4 with 2 vertices on the left and 4 vertices on the right">
-          {[58, 122].map((ly) =>
-            [28, 68, 108, 148].map((ry) => (
-              <line key={`${ly}-${ry}`} x1="74" y1={ly} x2="196" y2={ry} stroke="#64748B" strokeWidth="1.5" />
-            ))
-          )}
-          {[58, 122].map((ly, i) => (
-            <circle key={`l-${i}`} cx="74" cy={ly} r="6.5" fill="#DBEAFE" stroke="#1D4ED8" strokeWidth="2" />
+      {id === 'paperF_grid_6x4_avoid_two' && (
+        <svg viewBox="0 0 296 196" className="h-auto w-full max-w-[295px]" role="img" aria-label="6 by 4 coordinate grid from (0,0) to (6,4) avoiding blocked points (2,1) and (4,2)">
+          {/* Origin (48, 152), cell=32, width=192, height=128 */}
+          {[0, 1, 2, 3, 4, 5, 6].map((c) => (
+            <line key={`v-${c}`} x1={48 + c * 32} y1="24" x2={48 + c * 32} y2="152" stroke="#CBD5E1" strokeWidth="1.5" />
           ))}
-          {[28, 68, 108, 148].map((ry, i) => (
-            <circle key={`r-${i}`} cx="196" cy={ry} r="6.5" fill="#F8FAFC" stroke="#0F172A" strokeWidth="2" />
+          {[0, 1, 2, 3, 4].map((r) => (
+            <line key={`h-${r}`} x1="48" y1={152 - r * 32} x2="240" y2={152 - r * 32} stroke="#CBD5E1" strokeWidth="1.5" />
           ))}
-          <text x="74" y="172" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#1D4ED8" fontFamily={MATH_FONT}>2 left</text>
-          <text x="196" y="172" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_FONT}>4 right</text>
-          <text x="135" y="172" textAnchor="middle" fontSize="11.5" fill="#64748B" fontFamily={MATH_FONT}><M>K</M>₂,₄</text>
-        </svg>
-      )}
-
-      {id === 'paperF_octahedron_paths' && (
-        <svg viewBox="0 0 260 198" className="h-auto w-full max-w-[250px]" role="img" aria-label="Octahedron graph with North pole N, South pole S, and equatorial cycle A-B-C-D-A">
-          {/* N(130,22), S(130,174), A(58,108), B(152,118), C(202,88), D(108,78) */}
-          {/* Hidden back edges */}
-          <line x1="130" y1="22" x2="108" y2="78" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 3" />
-          <line x1="130" y1="174" x2="108" y2="78" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 3" />
-          <line x1="58" y1="108" x2="108" y2="78" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 3" />
-          <line x1="202" y1="88" x2="108" y2="78" stroke="#94A3B8" strokeWidth="1.5" strokeDasharray="4 3" />
-          {/* Visible front faces & edges */}
-          <polygon points="130,22 58,108 152,118" fill="#EFF6FF" fillOpacity="0.5" stroke="#0F172A" strokeWidth="1.9" strokeLinejoin="round" />
-          <polygon points="130,22 152,118 202,88" fill="#DBEAFE" fillOpacity="0.4" stroke="#0F172A" strokeWidth="1.9" strokeLinejoin="round" />
-          <line x1="130" y1="174" x2="58" y2="108" stroke="#0F172A" strokeWidth="1.9" />
-          <line x1="130" y1="174" x2="152" y2="118" stroke="#0F172A" strokeWidth="1.9" />
-          <line x1="130" y1="174" x2="202" y2="88" stroke="#0F172A" strokeWidth="1.9" />
-          {/* Vertices */}
-          <circle cx="130" cy="22" r="5" fill="#1D4ED8" />
-          <circle cx="130" cy="174" r="5" fill="#DC2626" />
-          <circle cx="58" cy="108" r="3.4" fill="#0F172A" />
-          <circle cx="152" cy="118" r="3.4" fill="#0F172A" />
-          <circle cx="202" cy="88" r="3.4" fill="#0F172A" />
-          <circle cx="108" cy="78" r="3" fill="#64748B" />
-          {/* Labels */}
-          <text x="130" y="13" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#1D4ED8" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">N</text>
-          <text x="130" y="193" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#DC2626" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">S</text>
-          <text x="44" y="113" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">A</text>
-          <text x="155" y="133" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">B</text>
-          <text x="210" y="92" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">C</text>
-          <text x="95" y="75" fontSize="12" fill="#64748B" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">D</text>
-        </svg>
-      )}
-
-      {id === 'paperF_tetrahedron_walk' && (
-        <svg viewBox="0 0 260 184" className="h-auto w-full max-w-[250px]" role="img" aria-label="Regular tetrahedron ABCD highlighting starting vertex A">
-          {/* A(130,24), B(52,144), C(208,144), D(148,104) */}
-          <polygon points="130,24 52,144 208,144" fill="#EFF6FF" fillOpacity="0.5" stroke="#0F172A" strokeWidth="2" strokeLinejoin="round" />
-          <line x1="130" y1="24" x2="148" y2="104" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          <line x1="52" y1="144" x2="148" y2="104" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          <line x1="208" y1="144" x2="148" y2="104" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          <circle cx="130" cy="24" r="5.2" fill="#1D4ED8" />
-          <circle cx="52" cy="144" r="3.6" fill="#0F172A" />
-          <circle cx="208" cy="144" r="3.6" fill="#0F172A" />
-          <circle cx="148" cy="104" r="3.2" fill="#64748B" />
-          <text x="130" y="15" textAnchor="middle" fontSize="13.5" fontWeight="700" fill="#1D4ED8" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">A</text>
-          <text x="38" y="150" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">B</text>
-          <text x="215" y="150" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">C</text>
-          <text x="157" y="102" fontSize="12.5" fill="#64748B" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">D</text>
-          <text x="130" y="174" textAnchor="middle" fontSize="11" fill="#64748B" fontFamily={MATH_FONT}>
-            Random walk starting at <M>A</M> (4 steps)
+          <rect x="48" y="24" width="192" height="128" fill="none" stroke="#0F172A" strokeWidth="1.8" />
+          {/* Start & Goal */}
+          <circle cx="48" cy="152" r="4.6" fill="#0F172A" />
+          <text x="36" y="170" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_FONT}>(0, 0)</text>
+          <circle cx="240" cy="24" r="4.6" fill="#0F172A" />
+          <text x="256" y="18" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_FONT}>(6, 4)</text>
+          {/* Blocked (2,1) -> (112, 120) and (4,2) -> (176, 88) */}
+          {[
+            { cx: 112, cy: 120, lbl: '(2, 1)', lx: 112, ly: 141 },
+            { cx: 176, cy: 88, lbl: '(4, 2)', lx: 198, ly: 80 },
+          ].map((pt) => (
+            <g key={pt.lbl}>
+              <circle cx={pt.cx} cy={pt.cy} r="7.5" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.6" />
+              <line x1={pt.cx - 4.2} y1={pt.cy - 4.2} x2={pt.cx + 4.2} y2={pt.cy + 4.2} stroke="#DC2626" strokeWidth="2.1" />
+              <line x1={pt.cx + 4.2} y1={pt.cy - 4.2} x2={pt.cx - 4.2} y2={pt.cy + 4.2} stroke="#DC2626" strokeWidth="2.1" />
+              <text x={pt.lx} y={pt.ly} textAnchor="middle" fontSize="11" fontWeight="700" fill="#DC2626" fontFamily={MATH_FONT}>
+                {pt.lbl}
+              </text>
+            </g>
+          ))}
+          <text x="148" y="188" textAnchor="middle" fontSize="11" fill="#64748B" fontFamily={MATH_FONT}>
+            Right (→) or Up (↑) only; avoid both red points
           </text>
         </svg>
       )}

@@ -75,8 +75,7 @@ export type DiagramId =
   | 'paperF_angle_bisector'
   | 'paperF_trig_tri'
   | 'paperF_circle_chords'
-  | 'paperF_euler_house'
-  | 'paperF_cube_paths'
+  | 'paperF_rook_board_6x6'
   | 'paperA_four_squares_row'
   | 'paperA_rect_3to1'
   | 'paperA_square_4strips'
@@ -134,9 +133,7 @@ export type DiagramId =
   | 'paperF_orthocenter_13_24'
   | 'paperF_mass_points_90'
   | 'paperF_iso_oi_40_48'
-  | 'paperF_k24_graph'
-  | 'paperF_octahedron_paths'
-  | 'paperF_tetrahedron_walk';
+  | 'paperF_grid_6x4_avoid_two';
 
 export interface Question {
   id: string;

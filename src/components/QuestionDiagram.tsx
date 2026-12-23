@@ -1821,71 +1821,41 @@ export function QuestionDiagram({ id }: QuestionDiagramProps) {
         </svg>
       )}
 
-      {id === 'paperF_euler_house' && (
-        <svg viewBox="0 0 220 205" className="h-auto w-full max-w-[220px]" role="img" aria-label="Labeled house graph with 5 vertices A, B, C, D, E and 8 edges including crossing diagonals AC and BD">
-          {/* Square base A(55,175), B(165,175), C(165,85), D(55,85), roof apex E(110,28) */}
-          <polygon points="55,175 165,175 165,85 110,28 55,85" fill="#EFF6FF" fillOpacity="0.55" stroke="none" />
-          {/* Diagonals AC and BD (with clean gap at crossing so no vertex is implied) */}
-          <line x1="55" y1="175" x2="165" y2="85" stroke="#1E3A8A" strokeWidth="2.1" />
-          <line x1="165" y1="175" x2="117" y2="135.7" stroke="#1E3A8A" strokeWidth="2.1" />
-          <line x1="103" y1="124.3" x2="55" y2="85" stroke="#1E3A8A" strokeWidth="2.1" />
-          {/* Outer edges + crossbar CD */}
-          <line x1="55" y1="175" x2="165" y2="175" stroke="#0F172A" strokeWidth="2.2" />
-          <line x1="165" y1="175" x2="165" y2="85" stroke="#0F172A" strokeWidth="2.2" />
-          <line x1="165" y1="85" x2="55" y2="85" stroke="#0F172A" strokeWidth="2.2" />
-          <line x1="55" y1="85" x2="55" y2="175" stroke="#0F172A" strokeWidth="2.2" />
-          <line x1="55" y1="85" x2="110" y2="28" stroke="#0F172A" strokeWidth="2.2" />
-          <line x1="165" y1="85" x2="110" y2="28" stroke="#0F172A" strokeWidth="2.2" />
-          {/* Vertices */}
-          <circle cx="55" cy="175" r="4.5" fill="#1D4ED8" />
-          <circle cx="165" cy="175" r="4.5" fill="#B91C1C" />
-          <circle cx="165" cy="85" r="3.8" fill="#0F172A" />
-          <circle cx="55" cy="85" r="3.8" fill="#0F172A" />
-          <circle cx="110" cy="28" r="3.8" fill="#0F172A" />
-          {/* Labels */}
-          <text x="38" y="182" fontSize="13.5" fontWeight="700" fill="#1D4ED8" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">A</text>
-          <text x="174" y="182" fontSize="13.5" fontWeight="700" fill="#B91C1C" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">B</text>
-          <text x="174" y="88" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">C</text>
-          <text x="38" y="88" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">D</text>
-          <text x="110" y="19" textAnchor="middle" fontSize="13" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">E</text>
-        </svg>
-      )}
-
-      {id === 'paperF_cube_paths' && (
-        <svg viewBox="0 0 240 205" className="h-auto w-full max-w-[240px]" role="img" aria-label="Cube graph ABCD-EFGH highlighting start vertex A and diagonally opposite target vertex G">
-          {/* Front face A(52,168), B(148,168), F(148,72), E(52,72); Back face D(98,128), C(194,128), G(194,32), H(98,32) */}
-          {/* Hidden back edges */}
-          <line x1="52" y1="168" x2="98" y2="128" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          <line x1="98" y1="128" x2="194" y2="128" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          <line x1="98" y1="128" x2="98" y2="32" stroke="#94A3B8" strokeWidth="1.6" strokeDasharray="4 3" />
-          {/* Visible edges */}
-          <polygon points="52,168 148,168 148,72 52,72" fill="#EFF6FF" fillOpacity="0.45" stroke="#0F172A" strokeWidth="2" strokeLinejoin="round" />
-          <line x1="148" y1="168" x2="194" y2="128" stroke="#0F172A" strokeWidth="2" />
-          <line x1="148" y1="72" x2="194" y2="32" stroke="#0F172A" strokeWidth="2" />
-          <line x1="52" y1="72" x2="98" y2="32" stroke="#0F172A" strokeWidth="2" />
-          <line x1="194" y1="128" x2="194" y2="32" stroke="#0F172A" strokeWidth="2" />
-          <line x1="98" y1="32" x2="194" y2="32" stroke="#0F172A" strokeWidth="2" />
-          {/* Sample path A -> B -> C -> D -> H -> G */}
-          <polyline points="52,168 148,168 194,128" fill="none" stroke="#1D4ED8" strokeWidth="2.6" />
-          <polyline points="194,128 194,32" fill="none" stroke="#1D4ED8" strokeWidth="2.6" strokeDasharray="5 3" />
-          {/* Vertices */}
-          <circle cx="52" cy="168" r="4.8" fill="#1D4ED8" />
-          <circle cx="194" cy="32" r="4.8" fill="#B91C1C" />
-          <circle cx="148" cy="168" r="3" fill="#0F172A" />
-          <circle cx="194" cy="128" r="3" fill="#0F172A" />
-          <circle cx="98" cy="128" r="2.8" fill="#64748B" />
-          <circle cx="52" cy="72" r="3" fill="#0F172A" />
-          <circle cx="148" cy="72" r="3" fill="#0F172A" />
-          <circle cx="98" cy="32" r="3" fill="#0F172A" />
-          {/* Labels */}
-          <text x="36" y="176" fontSize="13.5" fontWeight="700" fill="#1D4ED8" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">A</text>
-          <text x="154" y="182" fontSize="12.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">B</text>
-          <text x="202" y="133" fontSize="12.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">C</text>
-          <text x="84" y="124" fontSize="12" fill="#64748B" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">D</text>
-          <text x="36" y="75" fontSize="12.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">E</text>
-          <text x="135" y="88" fontSize="12.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">F</text>
-          <text x="202" y="34" fontSize="13.5" fontWeight="700" fill="#B91C1C" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">G</text>
-          <text x="95" y="23" fontSize="12.5" fontWeight="600" fill="#0F172A" fontFamily={MATH_ITALIC_FONT} fontStyle="italic">H</text>
+      {id === 'paperF_rook_board_6x6' && (
+        <svg viewBox="0 0 240 218" className="h-auto w-full max-w-[240px]" role="img" aria-label="6 by 6 chessboard with forbidden shaded 2 by 2 blocks in the top left and bottom right corners">
+          {/* 6x6 board: cell=26, origin (42, 22) -> 156x156 */}
+          <rect x="42" y="22" width="156" height="156" fill="#F8FAFC" stroke="#0F172A" strokeWidth="2" />
+          {/* Shaded forbidden 2x2 blocks */}
+          <rect x="42" y="22" width="52" height="52" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.6" />
+          <rect x="146" y="126" width="52" height="52" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.6" />
+          {/* Forbidden cross hatching inside the 2x2 blocks */}
+          {[
+            [42, 22], [68, 22], [42, 48], [68, 48],
+            [146, 126], [172, 126], [146, 152], [172, 152],
+          ].map(([x, y], idx) => (
+            <g key={idx}>
+              <line x1={x + 6} y1={y + 6} x2={x + 20} y2={y + 20} stroke="#DC2626" strokeWidth="1.4" strokeOpacity="0.65" />
+              <line x1={x + 20} y1={y + 6} x2={x + 6} y2={y + 20} stroke="#DC2626" strokeWidth="1.4" strokeOpacity="0.65" />
+            </g>
+          ))}
+          {/* Grid lines */}
+          {[1, 2, 3, 4, 5].map((i) => (
+            <g key={i}>
+              <line x1={42 + i * 26} y1="22" x2={42 + i * 26} y2="178" stroke="#0F172A" strokeWidth="1.2" />
+              <line x1="42" y1={22 + i * 26} x2="198" y2={22 + i * 26} stroke="#0F172A" strokeWidth="1.2" />
+            </g>
+          ))}
+          <rect x="42" y="22" width="156" height="156" fill="none" stroke="#0F172A" strokeWidth="2" />
+          {/* Row & col numbers */}
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <g key={`lbl-${n}`}>
+              <text x={29 + n * 26} y="15" textAnchor="middle" fontSize="10.5" fill="#64748B" fontFamily={MATH_FONT}>{n}</text>
+              <text x="32" y={13 + n * 26} textAnchor="middle" fontSize="10.5" fill="#64748B" fontFamily={MATH_FONT}>{n}</text>
+            </g>
+          ))}
+          <text x="120" y="202" textAnchor="middle" fontSize="11" fill="#64748B" fontFamily={MATH_FONT}>
+            6 nonattacking rooks (shaded cells forbidden)
+          </text>
         </svg>
       )}
       <ExtraDiagramsABC id={id} />
