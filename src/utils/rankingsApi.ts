@@ -95,7 +95,12 @@ export async function submitPaperRanking(
   email: string,
   questionIds: string[],
   answers: Record<string, string>,
-  durationSeconds?: number
+  durationSeconds?: number,
+  extras?: {
+    flaggedIds?: string[];
+    questionTimes?: Record<string, number>;
+    attempt?: number;
+  }
 ): Promise<PaperRankingResponse> {
   return fetchWithRetry(
     '/api/rankings',
@@ -112,6 +117,9 @@ export async function submitPaperRanking(
         ...(typeof durationSeconds === 'number'
           ? { durationSeconds: Math.max(0, Math.round(durationSeconds)) }
           : {}),
+        ...(extras?.flaggedIds ? { flaggedIds: extras.flaggedIds } : {}),
+        ...(extras?.questionTimes ? { questionTimes: extras.questionTimes } : {}),
+        ...(typeof extras?.attempt === 'number' ? { attempt: extras.attempt } : {}),
       }),
     },
     'Unable to save score to paper ranking.',

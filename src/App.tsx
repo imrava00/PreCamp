@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { AdminView } from './components/AdminView';
 import { BriefingView } from './components/BriefingView';
 import { PortalView } from './components/PortalView';
 import { ReportView } from './components/ReportView';
@@ -28,8 +29,17 @@ import {
 } from './utils/personalization';
 import { fetchPaperRanking, submitPaperRanking } from './utils/rankingsApi';
 
+function isAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  return path === '/admin' || window.location.hash === '#admin';
+}
+
 export default function App() {
-  const [view, setView] = useState<AppView>('portal');
+  const [view, setView] = useState<AppView>(() =>
+    isAdminRoute() ? 'admin' : 'portal'
+  );
+  const [adminToken, setAdminToken] = useState<string | null>(null);
   const [activeStudent, setActiveStudent] = useState<StudentRecord | null>(null);
   const [attempt, setAttempt] = useState(0);
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -45,6 +55,18 @@ export default function App() {
   const [rankingError, setRankingError] = useState<string | null>(null);
   const rankingReqRef = useRef(0);
   const currentQuestionId = questions[currentIndex]?.id ?? null;
+
+  useEffect(() => {
+    const handlePopState = () => {
+      if (isAdminRoute()) {
+        setView('admin');
+      } else {
+        setView((prev) => (prev === 'admin' ? 'portal' : prev));
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   // Track active study time per second (pauses automatically when tab is hidden)
   useEffect(() => {
@@ -243,7 +265,12 @@ export default function App() {
       activeStudent.email,
       questions.map((q) => q.id),
       answers,
-      elapsedSeconds
+      elapsedSeconds,
+      {
+        flaggedIds,
+        questionTimes,
+        attempt,
+      }
     )
       .then((data) => {
         if (rankingReqRef.current === reqId) {
@@ -300,14 +327,29 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const goToPortal = () => {
+  const goToPortal = useCallback(() => {
+    if (window.location.pathname.replace(/\/+$/, '') === '/admin' || window.location.hash === '#admin') {
+      window.history.pushState(null, '', '/');
+    }
     if (view !== 'portal') {
       handleSwitchStudent();
     }
     window.setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 30);
-  };
+  }, [handleSwitchStudent, view]);
+
+  const goToAdmin = useCallback(() => {
+    if (window.location.pathname.replace(/\/+$/, '') !== '/admin') {
+      window.history.pushState(null, '', '/admin');
+    }
+    setView('admin');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleAdminSignOut = useCallback(() => {
+    setAdminToken(null);
+  }, []);
 
   const activeVariantCode = activeStudent
     ? getVariantCode(activeStudent, attempt)
@@ -318,7 +360,7 @@ export default function App() {
       {/* Exact 3-Zone Top Bar Contract — Star Generation #19253E Navy Header */}
       <header className="sticky top-0 z-40 border-b border-gold-500/20 bg-navy-deep/95 backdrop-blur-xs">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6 md:px-10">
-          {/* Brand Lockup */}
+          {/* Zone 1: Brand Lockup */}
           <button
             type="button"
             onClick={goToPortal}
@@ -333,7 +375,36 @@ export default function App() {
             <span>STAR GENERATION</span>
           </button>
 
-          {/* Primary Action */}
+          {/* Zone 2: Clean Single-Line Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden sm:flex items-center gap-6 text-sm font-medium text-cloud-200"
+          >
+            <button
+              type="button"
+              onClick={goToPortal}
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                view !== 'admin'
+                  ? 'text-pure-white underline decoration-gold-400 underline-offset-4'
+                  : 'hover:text-pure-white'
+              }`}
+            >
+              Student Portal
+            </button>
+            <button
+              type="button"
+              onClick={goToAdmin}
+              className={`transition-colors whitespace-nowrap shrink-0 ${
+                view === 'admin'
+                  ? 'text-pure-white underline decoration-gold-400 underline-offset-4'
+                  : 'hover:text-pure-white'
+              }`}
+            >
+              Admin
+            </button>
+          </nav>
+
+          {/* Zone 3: Primary Action */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               type="button"
@@ -411,6 +482,15 @@ export default function App() {
             onSwitchStudent={handleSwitchStudent}
           />
         )}
+
+        {view === 'admin' && (
+          <AdminView
+            token={adminToken}
+            onAuthSuccess={setAdminToken}
+            onSignOut={handleAdminSignOut}
+            onBackToPortal={goToPortal}
+          />
+        )}
       </main>
 
       {/* Star Generation Signature Navy-to-Gold Footer */}
@@ -453,17 +533,26 @@ export default function App() {
           </div>
         </div>
         <div className="border-t border-pure-white/10">
-          <div className="mx-auto max-w-[1200px] px-6 py-3.5 text-xs text-gold-200/90 md:px-10">
-            All diagnostic questions are written by <span className="font-semibold text-pure-white">Imanuel Rava</span>. If you have any questions, please contact{' '}
-            <a
-              href="https://wa.me/6281380925935"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-pure-white underline decoration-gold-400/70 underline-offset-2 transition-colors hover:text-gold-300"
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-3 px-6 py-3.5 text-xs text-gold-200/90 md:px-10">
+            <p>
+              All diagnostic questions are written by <span className="font-semibold text-pure-white">Imanuel Rava</span>. If you have any questions, please contact{' '}
+              <a
+                href="https://wa.me/6281380925935"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pure-white underline decoration-gold-400/70 underline-offset-2 transition-colors hover:text-gold-300"
+              >
+                Imanuel Rava
+              </a>
+              .
+            </p>
+            <button
+              type="button"
+              onClick={goToAdmin}
+              className="font-medium text-gold-200/90 underline decoration-gold-400/50 underline-offset-2 transition-colors hover:text-pure-white whitespace-nowrap"
             >
-              Imanuel Rava
-            </a>
-            .
+              Admin results
+            </button>
           </div>
         </div>
       </footer>

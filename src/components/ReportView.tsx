@@ -28,6 +28,9 @@ interface ReportViewProps {
   onRefreshRanking: () => void;
   onRetake: () => void;
   onSwitchStudent: () => void;
+  backLabel?: string;
+  hideRetake?: boolean;
+  hideLeaderboard?: boolean;
 }
 
 export function ReportView({
@@ -38,6 +41,9 @@ export function ReportView({
   onRefreshRanking,
   onRetake,
   onSwitchStudent,
+  backLabel = 'Back to portal',
+  hideRetake = false,
+  hideLeaderboard = false,
 }: ReportViewProps) {
   const [filter, setFilter] = useState<ReviewFilter>('all');
   const [copied, setCopied] = useState(false);
@@ -122,7 +128,7 @@ export function ReportView({
           className="inline-flex items-center gap-1.5 text-sm font-medium text-cloud-300 transition-colors hover:text-gold-400"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back to portal
+          {backLabel}
         </button>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -143,14 +149,16 @@ export function ReportView({
               </>
             )}
           </button>
-          <button
-            type="button"
-            onClick={onRetake}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-deep transition-colors hover:bg-gold-400 whitespace-nowrap shrink-0"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Retake
-          </button>
+          {!hideRetake && (
+            <button
+              type="button"
+              onClick={onRetake}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-deep transition-colors hover:bg-gold-400 whitespace-nowrap shrink-0"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Retake
+            </button>
+          )}
         </div>
       </div>
 
@@ -246,16 +254,18 @@ export function ReportView({
       </section>
 
       {/* Paper Ranking List (Censored Names & Scores Only) */}
-      <div className="mt-6">
-        <PaperRankingCard
-          paperTitle={report.paperTitle}
-          gradesBand={report.gradesBand}
-          ranking={ranking}
-          loading={rankingLoading}
-          error={rankingError}
-          onRefresh={onRefreshRanking}
-        />
-      </div>
+      {!hideLeaderboard && (
+        <div className="mt-6">
+          <PaperRankingCard
+            paperTitle={report.paperTitle}
+            gradesBand={report.gradesBand}
+            ranking={ranking}
+            loading={rankingLoading}
+            error={rankingError}
+            onRefresh={onRefreshRanking}
+          />
+        </div>
+      )}
 
       {/* Weak Area Diagnosis Spotlight */}
       <section className="mt-6 rounded-2xl border border-gold-500/35 bg-gold-100 p-6 text-navy-deep shadow-lg md:p-8">

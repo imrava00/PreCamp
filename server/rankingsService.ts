@@ -6,23 +6,29 @@ import { PAPER_MAP } from '../src/data/papers.js';
 import { QUESTION_BANK } from '../src/data/questions.js';
 import { EMBEDDED_ROSTER } from '../src/data/roster.js';
 import type {
+  AdminTopicScore,
   PaperCode,
   PaperRankingResponse,
   Question,
   RankingEntry,
+  StoredDiagnosticPayload,
   StudentRecord,
 } from '../src/types.js';
 import { isOpenEndedCorrect } from '../src/utils/answerCheck.js';
 
 const { Pool } = pg;
 
-interface StoredRankingRow {
+export interface StoredRankingRow {
   email: string;
   paper: PaperCode;
   student_name: string;
   score: number;
   total_questions: number;
   duration_seconds: number | null;
+  attempts: number;
+  topic_scores: AdminTopicScore[] | null;
+  has_full_diagnostics?: boolean;
+  diagnostic_payload?: StoredDiagnosticPayload | null;
   updated_at: string;
 }
 
@@ -92,7 +98,10 @@ function isTransientDbError(err: unknown): boolean {
   return false;
 }
 
-async function withDbRetry<T>(fn: () => Promise<T>, maxRetries = 2): Promise<T> {
+export async function withDbRetry<T>(
+  fn: () => Promise<T>,
+  maxRetries = 2
+): Promise<T> {
   let attempt = 0;
   while (true) {
     try {
@@ -177,6 +186,10 @@ function getPool(): pg.Pool | null {
   return sharedPool;
 }
 
+export function getDatabasePool(): pg.Pool | null {
+  return getPool();
+}
+
 async function ensureTable(pool: pg.Pool): Promise<void> {
   if (!initPromise) {
     initPromise = (async () => {
@@ -188,6 +201,9 @@ async function ensureTable(pool: pg.Pool): Promise<void> {
           score INTEGER NOT NULL CHECK (score >= 0 AND score <= 100),
           total_questions INTEGER NOT NULL DEFAULT 40,
           duration_seconds INTEGER CHECK (duration_seconds IS NULL OR (duration_seconds >= 0 AND duration_seconds <= 86400)),
+          attempts INTEGER NOT NULL DEFAULT 1,
+          topic_scores JSONB,
+          diagnostic_payload JSONB,
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
           PRIMARY KEY (email, paper)
         );
@@ -195,6 +211,18 @@ async function ensureTable(pool: pg.Pool): Promise<void> {
       await pool.query(`
         ALTER TABLE seamo_rankings
           ADD COLUMN IF NOT EXISTS duration_seconds INTEGER;
+      `);
+      await pool.query(`
+        ALTER TABLE seamo_rankings
+          ADD COLUMN IF NOT EXISTS attempts INTEGER NOT NULL DEFAULT 1;
+      `);
+      await pool.query(`
+        ALTER TABLE seamo_rankings
+          ADD COLUMN IF NOT EXISTS topic_scores JSONB;
+      `);
+      await pool.query(`
+        ALTER TABLE seamo_rankings
+          ADD COLUMN IF NOT EXISTS diagnostic_payload JSONB;
       `);
       await pool.query(`
         CREATE INDEX IF NOT EXISTS idx_seamo_rankings_paper_score
@@ -226,13 +254,140 @@ function writeLocalPreviewRows(rows: StoredRankingRow[]): void {
   fs.renameSync(tempPath, LOCAL_PREVIEW_STORE_PATH);
 }
 
+function normalizeStoredTopicScores(raw: unknown): AdminTopicScore[] | null {
+  if (!Array.isArray(raw)) return null;
+  const cleaned: AdminTopicScore[] = [];
+  for (const item of raw) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as Record<string, unknown>;
+    if (
+      typeof rec.topic === 'string' &&
+      typeof rec.correct === 'number' &&
+      typeof rec.total === 'number' &&
+      typeof rec.accuracy === 'number'
+    ) {
+      cleaned.push({
+        topic: rec.topic,
+        correct: rec.correct,
+        total: rec.total,
+        accuracy: rec.accuracy,
+      });
+    }
+  }
+  return cleaned.length > 0 ? cleaned : null;
+}
+
+function normalizeDiagnosticPayload(
+  raw: unknown
+): StoredDiagnosticPayload | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const rec = raw as Record<string, unknown>;
+  if (!Array.isArray(rec.questionIds) || rec.questionIds.length === 0) {
+    return null;
+  }
+  const questionIds = rec.questionIds.filter(
+    (id): id is string => typeof id === 'string' && id.length > 0
+  );
+  if (questionIds.length === 0) return null;
+
+  const answers: Record<string, string> = {};
+  if (rec.answers && typeof rec.answers === 'object' && !Array.isArray(rec.answers)) {
+    for (const [k, v] of Object.entries(rec.answers as Record<string, unknown>)) {
+      if (typeof v === 'string') {
+        answers[k] = v;
+      }
+    }
+  }
+
+  const flaggedIds = Array.isArray(rec.flaggedIds)
+    ? rec.flaggedIds.filter((id): id is string => typeof id === 'string')
+    : [];
+
+  const questionTimes: Record<string, number> = {};
+  if (
+    rec.questionTimes &&
+    typeof rec.questionTimes === 'object' &&
+    !Array.isArray(rec.questionTimes)
+  ) {
+    for (const [k, v] of Object.entries(
+      rec.questionTimes as Record<string, unknown>
+    )) {
+      if (typeof v === 'number' && Number.isFinite(v) && v >= 0) {
+        questionTimes[k] = Math.round(v);
+      }
+    }
+  }
+
+  const attempt =
+    typeof rec.attempt === 'number' && Number.isFinite(rec.attempt) && rec.attempt >= 0
+      ? Math.round(rec.attempt)
+      : 0;
+  const durationSeconds =
+    typeof rec.durationSeconds === 'number' &&
+    Number.isFinite(rec.durationSeconds) &&
+    rec.durationSeconds >= 0
+      ? Math.round(rec.durationSeconds)
+      : null;
+  const submittedAt =
+    typeof rec.submittedAt === 'string' && rec.submittedAt.length > 0
+      ? rec.submittedAt
+      : new Date().toISOString();
+
+  return {
+    questionIds,
+    answers,
+    flaggedIds,
+    questionTimes,
+    attempt,
+    durationSeconds,
+    submittedAt,
+  };
+}
+
+function normalizeRow(r: StoredRankingRow): StoredRankingRow {
+  const updatedAtRaw = r.updated_at as unknown;
+  const updatedAt =
+    updatedAtRaw instanceof Date
+      ? updatedAtRaw.toISOString()
+      : String(updatedAtRaw);
+  const parsedPayload =
+    r.diagnostic_payload !== undefined
+      ? normalizeDiagnosticPayload(r.diagnostic_payload)
+      : undefined;
+  const hasFull =
+    typeof r.has_full_diagnostics === 'boolean'
+      ? r.has_full_diagnostics
+      : Boolean(parsedPayload);
+  return {
+    email: r.email,
+    paper: r.paper,
+    student_name: r.student_name,
+    score: Number(r.score),
+    total_questions: Number(r.total_questions),
+    duration_seconds:
+      r.duration_seconds !== null && r.duration_seconds !== undefined
+        ? Number(r.duration_seconds)
+        : null,
+    attempts:
+      r.attempts !== null && r.attempts !== undefined && Number(r.attempts) > 0
+        ? Number(r.attempts)
+        : 1,
+    topic_scores: normalizeStoredTopicScores(r.topic_scores),
+    has_full_diagnostics: hasFull,
+    ...(parsedPayload !== undefined ? { diagnostic_payload: parsedPayload } : {}),
+    updated_at: updatedAt,
+  };
+}
+
 async function upsertRankingRow(
   email: string,
   paper: PaperCode,
   studentName: string,
   score: number,
   totalQuestions: number,
-  durationSeconds: number | null
+  durationSeconds: number | null,
+  topicScores: AdminTopicScore[],
+  diagnosticPayload: StoredDiagnosticPayload
 ): Promise<void> {
   const pool = getPool();
   if (pool) {
@@ -240,15 +395,24 @@ async function upsertRankingRow(
       await ensureTable(pool);
       await pool.query(
         `
-        INSERT INTO seamo_rankings (email, paper, student_name, score, total_questions, duration_seconds, updated_at)
-        VALUES ($1, $2, $3, $4, $5, $6, NOW())
+        INSERT INTO seamo_rankings (email, paper, student_name, score, total_questions, duration_seconds, attempts, topic_scores, diagnostic_payload, updated_at)
+        VALUES ($1, $2, $3, $4, $5, $6, 1, $7::jsonb, $8::jsonb, NOW())
         ON CONFLICT (email, paper) DO UPDATE SET
           student_name = EXCLUDED.student_name,
           total_questions = EXCLUDED.total_questions,
+          attempts = COALESCE(seamo_rankings.attempts, 1) + 1,
           duration_seconds = CASE
             WHEN EXCLUDED.score > seamo_rankings.score THEN EXCLUDED.duration_seconds
             WHEN EXCLUDED.score = seamo_rankings.score AND seamo_rankings.duration_seconds IS NULL THEN EXCLUDED.duration_seconds
             ELSE seamo_rankings.duration_seconds
+          END,
+          topic_scores = CASE
+            WHEN EXCLUDED.score >= seamo_rankings.score OR seamo_rankings.topic_scores IS NULL THEN EXCLUDED.topic_scores
+            ELSE seamo_rankings.topic_scores
+          END,
+          diagnostic_payload = CASE
+            WHEN EXCLUDED.score >= seamo_rankings.score OR seamo_rankings.diagnostic_payload IS NULL THEN EXCLUDED.diagnostic_payload
+            ELSE seamo_rankings.diagnostic_payload
           END,
           updated_at = CASE
             WHEN EXCLUDED.score > seamo_rankings.score THEN NOW()
@@ -256,7 +420,16 @@ async function upsertRankingRow(
           END,
           score = GREATEST(seamo_rankings.score, EXCLUDED.score);
         `,
-        [email, paper, studentName, score, totalQuestions, durationSeconds]
+        [
+          email,
+          paper,
+          studentName,
+          score,
+          totalQuestions,
+          durationSeconds,
+          JSON.stringify(topicScores),
+          JSON.stringify(diagnosticPayload),
+        ]
       );
     });
     return;
@@ -274,6 +447,9 @@ async function upsertRankingRow(
       score,
       total_questions: totalQuestions,
       duration_seconds: durationSeconds,
+      attempts: 1,
+      topic_scores: topicScores,
+      diagnostic_payload: diagnosticPayload,
       updated_at: nowIso,
     });
   } else {
@@ -288,6 +464,15 @@ async function upsertRankingRow(
       duration_seconds: improved
         ? durationSeconds
         : existing.duration_seconds ?? durationSeconds,
+      attempts: (existing.attempts ?? 1) + 1,
+      topic_scores:
+        score >= existing.score || !existing.topic_scores
+          ? topicScores
+          : existing.topic_scores,
+      diagnostic_payload:
+        score >= existing.score || !existing.diagnostic_payload
+          ? diagnosticPayload
+          : existing.diagnostic_payload,
       updated_at: improved ? nowIso : existing.updated_at,
     };
   }
@@ -301,33 +486,94 @@ async function fetchPaperRows(paper: PaperCode): Promise<StoredRankingRow[]> {
       await ensureTable(pool);
       const result = await pool.query<StoredRankingRow>(
         `
-        SELECT email, paper, student_name, score, total_questions, duration_seconds, updated_at
+        SELECT email, paper, student_name, score, total_questions, duration_seconds, attempts, topic_scores, updated_at
         FROM seamo_rankings
         WHERE paper = $1
         ORDER BY score DESC, updated_at ASC, email ASC;
         `,
         [paper]
       );
-      return result.rows.map((r) => ({
-        ...r,
-        score: Number(r.score),
-        total_questions: Number(r.total_questions),
-        duration_seconds:
-          r.duration_seconds !== null && r.duration_seconds !== undefined
-            ? Number(r.duration_seconds)
-            : null,
-      }));
+      return result.rows.map(normalizeRow);
     });
   }
 
   return readLocalPreviewRows()
     .filter((r) => r.paper === paper)
+    .map(normalizeRow)
     .sort(
       (a, b) =>
         b.score - a.score ||
         a.updated_at.localeCompare(b.updated_at) ||
         a.email.localeCompare(b.email)
     );
+}
+
+export async function fetchAllRankingRows(): Promise<StoredRankingRow[]> {
+  const pool = getPool();
+  if (pool) {
+    return withDbRetry(async () => {
+      await ensureTable(pool);
+      const result = await pool.query<StoredRankingRow>(
+        `
+        SELECT email, paper, student_name, score, total_questions, duration_seconds, attempts, topic_scores,
+               (diagnostic_payload IS NOT NULL) AS has_full_diagnostics,
+               updated_at
+        FROM seamo_rankings
+        ORDER BY paper ASC, score DESC, updated_at ASC, email ASC;
+        `
+      );
+      return result.rows.map(normalizeRow);
+    });
+  }
+
+  return readLocalPreviewRows()
+    .map((r) => {
+      const normalized = normalizeRow(r);
+      return {
+        ...normalized,
+        has_full_diagnostics: Boolean(normalized.diagnostic_payload),
+        diagnostic_payload: undefined,
+      };
+    })
+    .sort(
+      (a, b) =>
+        a.paper.localeCompare(b.paper) ||
+        b.score - a.score ||
+        a.updated_at.localeCompare(b.updated_at) ||
+        a.email.localeCompare(b.email)
+    );
+}
+
+export async function fetchStudentDiagnosticRow(
+  email: string,
+  paper: PaperCode
+): Promise<StoredRankingRow | null> {
+  const normalizedEmail = normalizeEmail(email);
+  const pool = getPool();
+  if (pool) {
+    return withDbRetry(async () => {
+      await ensureTable(pool);
+      const result = await pool.query<StoredRankingRow>(
+        `
+        SELECT email, paper, student_name, score, total_questions, duration_seconds, attempts, topic_scores,
+               diagnostic_payload,
+               (diagnostic_payload IS NOT NULL) AS has_full_diagnostics,
+               updated_at
+        FROM seamo_rankings
+        WHERE LOWER(email) = $1 AND paper = $2
+        LIMIT 1;
+        `,
+        [normalizedEmail, paper]
+      );
+      const row = result.rows[0];
+      return row ? normalizeRow(row) : null;
+    });
+  }
+
+  const found = readLocalPreviewRows().find(
+    (r) => normalizeEmail(r.email) === normalizedEmail && r.paper === paper
+  );
+  return found ? normalizeRow(found) : null;
 }
 
 function buildRankingResponse(
@@ -454,15 +700,93 @@ export async function submitStudentRanking(
     }
   }
 
-  // Re-grade every submitted answer authoritatively on the server
+  // Re-grade every submitted answer authoritatively on the server and compute per-topic totals
   let verifiedScore = 0;
+  const topicTallies = new Map<string, { correct: number; total: number }>();
+  for (const t of PAPER_MAP[student.paper].topics) {
+    topicTallies.set(t.name, { correct: 0, total: 0 });
+  }
+
+  const sanitizedAnswers: Record<string, string> = {};
   for (const question of resolvedQuestions) {
+    const bucket = topicTallies.get(question.topic) ?? { correct: 0, total: 0 };
+    bucket.total += 1;
     const rawAns = answersMap[question.id];
-    const studentAnswer = typeof rawAns === 'string' ? rawAns.trim() : '';
-    if (studentAnswer.length > 0 && isOpenEndedCorrect(studentAnswer, question)) {
-      verifiedScore += 1;
+    const studentAnswer =
+      typeof rawAns === 'string' ? rawAns.trim().slice(0, 200) : '';
+    if (studentAnswer.length > 0) {
+      sanitizedAnswers[question.id] = studentAnswer;
+      if (isOpenEndedCorrect(studentAnswer, question)) {
+        verifiedScore += 1;
+        bucket.correct += 1;
+      }
+    }
+    topicTallies.set(question.topic, bucket);
+  }
+
+  const sanitizedFlaggedIds: string[] = [];
+  if (Array.isArray(body.flaggedIds)) {
+    const seenFlags = new Set<string>();
+    for (const rawId of body.flaggedIds) {
+      if (
+        typeof rawId === 'string' &&
+        uniqueIds.has(rawId) &&
+        !seenFlags.has(rawId)
+      ) {
+        seenFlags.add(rawId);
+        sanitizedFlaggedIds.push(rawId);
+      }
     }
   }
+
+  const sanitizedQuestionTimes: Record<string, number> = {};
+  if (
+    body.questionTimes &&
+    typeof body.questionTimes === 'object' &&
+    !Array.isArray(body.questionTimes)
+  ) {
+    for (const [qId, rawSec] of Object.entries(
+      body.questionTimes as Record<string, unknown>
+    )) {
+      if (
+        uniqueIds.has(qId) &&
+        typeof rawSec === 'number' &&
+        Number.isFinite(rawSec)
+      ) {
+        const rounded = Math.round(rawSec);
+        if (rounded > 0 && rounded <= MAX_DURATION_SECONDS) {
+          sanitizedQuestionTimes[qId] = rounded;
+        }
+      }
+    }
+  }
+
+  let sanitizedAttempt = 0;
+  if (typeof body.attempt === 'number' && Number.isFinite(body.attempt)) {
+    const rounded = Math.round(body.attempt);
+    if (rounded >= 0 && rounded <= 1000) {
+      sanitizedAttempt = rounded;
+    }
+  }
+
+  const topicScores: AdminTopicScore[] = Array.from(topicTallies.entries())
+    .filter(([, counts]) => counts.total > 0)
+    .map(([topic, counts]) => ({
+      topic,
+      correct: counts.correct,
+      total: counts.total,
+      accuracy: Math.round((counts.correct / counts.total) * 100),
+    }));
+
+  const diagnosticPayload: StoredDiagnosticPayload = {
+    questionIds: resolvedQuestions.map((q) => q.id),
+    answers: sanitizedAnswers,
+    flaggedIds: sanitizedFlaggedIds,
+    questionTimes: sanitizedQuestionTimes,
+    attempt: sanitizedAttempt,
+    durationSeconds,
+    submittedAt: new Date().toISOString(),
+  };
 
   await upsertRankingRow(
     normalizedEmail,
@@ -470,7 +794,9 @@ export async function submitStudentRanking(
     student.name,
     verifiedScore,
     resolvedQuestions.length,
-    durationSeconds
+    durationSeconds,
+    topicScores,
+    diagnosticPayload
   );
 
   const rows = await fetchPaperRows(student.paper);

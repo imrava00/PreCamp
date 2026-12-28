@@ -240,4 +240,87 @@ export interface PaperRankingResponse {
   rankings: RankingEntry[];
 }
 
-export type AppView = 'portal' | 'briefing' | 'worksheet' | 'report';
+export interface AdminTopicScore {
+  topic: string;
+  correct: number;
+  total: number;
+  accuracy: number;
+}
+
+export interface StoredDiagnosticPayload {
+  questionIds: string[];
+  answers: Record<string, string>;
+  flaggedIds: string[];
+  questionTimes: Record<string, number>;
+  attempt: number;
+  durationSeconds: number | null;
+  submittedAt: string;
+}
+
+export interface AdminStudentResult {
+  email: string;
+  name: string;
+  paper: PaperCode;
+  grade: string;
+  status: 'submitted' | 'pending';
+  score: number | null;
+  totalQuestions: number;
+  accuracy: number | null;
+  paperRank: number | null;
+  paperParticipants: number;
+  durationSeconds: number | null;
+  attempts: number;
+  updatedAt: string | null;
+  topicScores: AdminTopicScore[] | null;
+  hasFullDiagnostics: boolean;
+}
+
+export interface AdminPaperTopicAverage {
+  topic: string;
+  averageAccuracy: number;
+  sampleCount: number;
+}
+
+export interface AdminPaperSummary {
+  paper: PaperCode;
+  title: string;
+  grades: string;
+  registeredCount: number;
+  submittedCount: number;
+  averageScore: number | null;
+  averageAccuracy: number | null;
+  highestScore: number | null;
+  topicAverages: AdminPaperTopicAverage[];
+}
+
+export interface AdminDashboardResponse {
+  generatedAt: string;
+  totalRegistered: number;
+  totalSubmitted: number;
+  averageScore: number | null;
+  averageAccuracy: number | null;
+  averageDurationSeconds: number | null;
+  paperSummaries: AdminPaperSummary[];
+  students: AdminStudentResult[];
+}
+
+export interface AdminStudentDiagnosticResponse {
+  email: string;
+  name: string;
+  paper: PaperCode;
+  grade: string;
+  score: number;
+  totalQuestions: number;
+  accuracy: number;
+  paperRank: number | null;
+  paperParticipants: number;
+  durationSeconds: number | null;
+  attempts: number;
+  updatedAt: string;
+  topicScores: AdminTopicScore[] | null;
+  payload: StoredDiagnosticPayload | null;
+}
+
+export type AdminAuthMode = 'env' | 'claimed' | 'unclaimed';
+
+export type AppView = 'portal' | 'briefing' | 'worksheet' | 'report' | 'admin';
