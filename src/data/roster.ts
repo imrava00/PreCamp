@@ -98,28 +98,28 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     email: 'ria.adistira@gmail.com',
     name: 'Prasraya Abrar Mahadira',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'devi19.devi87@gmail.com',
     name: 'Hans Edrick Lim',
     paper: 'B',
-    grade: 'Grade 4',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'lucianastasiaroyal1@gmail.com',
     name: 'Kyle Gerald Candra',
     paper: 'B',
-    grade: 'Grade 4',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'hwang.monique@gmail.com',
     name: 'Calix Raphael Tan',
     paper: 'B',
-    grade: 'Grade 4',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
@@ -133,42 +133,42 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     email: 'shafiramed@gmail.com',
     name: 'Rania Kamila',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'angel.wedding86@gmail.com',
     name: 'Joanne Elizabeth Teng',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'nelson@omeoo.com',
     name: 'Keith Nelson Buana',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'james.embongbulan@gmail.com',
     name: 'Marveallo Chrisander Embongbulan',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'marknath2312tj@gmail.com',
     name: 'Mark Nathanael Tjandra',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
     email: 'huang_ika@hotmail.com',
     name: 'Bruce Siddhartha Lee',
     paper: 'B',
-    grade: 'Grade 3',
+    grade: 'Grade 3-4',
     cohort: 'SEAMO X Camp',
   },
   {
@@ -192,7 +192,6 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 3–4',
     cohort: 'SEAMO X Camp',
   },
-
   // Paper C (Grades 5–6)
   {
     email: 'citracink@gmail.com',
@@ -285,7 +284,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     grade: 'Grade 5–6',
     cohort: 'SEAMO X Camp',
   },
-
+  {
+    email: 'matt.suka2014@gmail.com',
+    name: 'Matthew Sukammadhiro Go',
+    paper: 'C',
+    grade: 'Grade 5–6',
+    cohort: 'SEAMO X Camp',
+  },
   // Paper D (Grades 7–8)
   {
     email: '15960002@student.jny.sch.id',
