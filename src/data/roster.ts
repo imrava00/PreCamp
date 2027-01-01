@@ -88,6 +88,13 @@ export const EMBEDDED_ROSTER: StudentRecord[] = [
     cohort: 'SEAMO X Camp',
   },
   {
+    email: 'mliinep@gmail.com',
+    name: 'Tobias Angelo Yuriel',
+    paper: 'B',
+    grade: 'Grade 3-4',
+    cohort: 'SEAMO X Camp',
+  },
+  {
     email: 'ideliaidris@gmail.com',
     name: 'Leonard Sidharta Santoso',
     paper: 'B',
